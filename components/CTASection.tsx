@@ -49,7 +49,7 @@ export default function CTASection({ onOpenContact }: CTASectionProps) {
           </button>
 
           <a
-            href="https://wa.me/923111173477?text=Hi%20Brands%20Headquarter%2C%20I%20would%20like%20to%20book%20a%20strategy%20call%20for%20my%20brand."
+            href="https://wa.me/923394115515?text=Hi%20Brands%20Headquarter%2C%20I%20would%20like%20to%20book%20a%20strategy%20call%20for%20my%20brand."
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2.5 px-7 py-4 rounded-full text-sm font-bold bg-white/10 hover:bg-white/15 text-white border border-white/20 hover:border-white/30 hover:scale-105 active:scale-95 transition-all duration-300 backdrop-blur-md"

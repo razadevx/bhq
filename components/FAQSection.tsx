@@ -155,7 +155,7 @@ export default function FAQSection() {
             </p>
           </div>
           <a
-            href="https://wa.me/923111173477?text=Hi%20Brands%20Headquarter%2C%20I%20have%20a%20question%20about%20your%20services."
+            href="https://wa.me/923394115515?text=Hi%20Brands%20Headquarter%2C%20I%20have%20a%20question%20about%20your%20services."
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold bg-[#25D366] text-white hover:bg-[#20ba59] shadow-xs transition-colors"

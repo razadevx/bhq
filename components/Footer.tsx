@@ -33,7 +33,7 @@ export default function Footer() {
 
             <div className="pt-2 flex items-center gap-3">
               <a
-                href="https://facebook.com"
+                href="https://www.facebook.com/share/16Rdm9bqDfv/"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Facebook"
@@ -42,7 +42,7 @@ export default function Footer() {
                 <Facebook className="w-3.5 h-3.5" />
               </a>
               <a
-                href="https://instagram.com"
+                href="https://www.instagram.com/brandsheadquarter?cnvx=OWl1b3lwMmkxbGVm"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
@@ -51,7 +51,7 @@ export default function Footer() {
                 <Instagram className="w-3.5 h-3.5" />
               </a>
               <a
-                href="https://linkedin.com"
+                href="https://www.linkedin.com/company/brands-headquarter/"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
@@ -60,7 +60,7 @@ export default function Footer() {
                 <Linkedin className="w-3.5 h-3.5" />
               </a>
               <a
-                href="https://wa.me/923111173477"
+                href="https://wa.me/923394115515"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="WhatsApp"
@@ -154,27 +154,27 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Column 4: Our Offices (Lahore, Karachi, Islamabad - Exact from PDF Page 8) */}
+          {/* Column 4: Our Offices (Karachi Main Office, Lahore & Islamabad Coming Soon - Exact from PDF Page 16) */}
           <div className="lg:col-span-3 space-y-3.5">
             <h4 className="text-xs font-bold uppercase tracking-wider text-white">
               OUR OFFICES
             </h4>
             <ul className="space-y-3 text-xs">
               <li className="space-y-0.5">
-                <span className="font-semibold text-gray-200 block">Lahore (Main HQ)</span>
-                <span className="text-gray-400">M.M. Alam Road, Gulberg III, Lahore</span>
+                <span className="font-semibold text-gray-200 block">Karachi (Main Office)</span>
+                <span className="text-gray-400">Karachi, Pakistan</span>
               </li>
               <li className="space-y-0.5">
-                <span className="font-semibold text-gray-200 block">Karachi Branch</span>
-                <span className="text-gray-400">DHA Phase 6, Karachi</span>
+                <span className="font-semibold text-gray-200 block">Lahore Branch</span>
+                <span className="text-gray-400">Coming Soon</span>
               </li>
               <li className="space-y-0.5">
                 <span className="font-semibold text-gray-200 block">Islamabad Branch</span>
-                <span className="text-gray-400">Blue Area, Islamabad (Coming Soon)</span>
+                <span className="text-gray-400">Coming Soon</span>
               </li>
             </ul>
 
-            <div className="pt-2 text-xs space-y-1 text-gray-400">
+            <div className="pt-2 text-xs space-y-1.5 text-gray-400">
               <div className="flex items-center gap-2">
                 <Mail className="w-3.5 h-3.5 text-[#fb8e00]" />
                 <a href="mailto:hello@brandsheadquarter.com" className="hover:text-white">
@@ -183,8 +183,8 @@ export default function Footer() {
               </div>
               <div className="flex items-center gap-2">
                 <Phone className="w-3.5 h-3.5 text-[#fb8e00]" />
-                <a href="tel:+923111173477" className="hover:text-white">
-                  +92 311 1173477
+                <a href="tel:+923394115515" className="hover:text-white">
+                  +92 339 4115515
                 </a>
               </div>
             </div>

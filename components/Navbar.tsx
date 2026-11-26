@@ -25,8 +25,10 @@ export default function Navbar({ onOpenContact }: NavbarProps) {
     { label: "Home", href: "#hero" },
     { label: "About", href: "#about" },
     { label: "Services", href: "#services" },
+    { label: "Industries", href: "#industries" },
+    { label: "Our Work", href: "#case-studies" },
     { label: "Client Portal", href: "#portal" },
-    { label: "Portfolio", href: "#case-studies" },
+    { label: "Contact", href: "#contact" },
   ];
 
   return (

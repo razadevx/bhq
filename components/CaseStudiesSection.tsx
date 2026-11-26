@@ -44,24 +44,24 @@ const CASE_STUDIES: CaseStudy[] = [
     ],
   },
   {
-    id: "tebeena-wears",
-    brand: "Tebeena Wears",
-    industry: "Fashion & Women's Apparel",
-    highlightMetric: "2x",
-    metricLabel: "Monthly Orders",
-    service: "Fashion ad strategy & campaigns",
+    id: "talbeena-wears",
+    brand: "Talbeena Wears",
+    industry: "Kids Clothing & Fashion / E-commerce",
+    highlightMetric: "PKR 3 Crore+",
+    metricLabel: "Online Sales Generated",
+    service: "Meta Ads · Google Ads · Creative Production · Shopify Store",
     summary:
-      "Transforming high fashion interest into direct checkout orders through mobile-first catalog ads and influencer creator partnerships.",
+      "Talbeena Wears is an online kids clothing brand selling collections across Pakistan. BHQ scaled their online sales past PKR 3 Crore and doubled monthly orders.",
     challenge:
-      "Massive Instagram follower count but very low website conversion rate, leading to cart abandonment and high bounce rate.",
+      "Kids wear buyers scroll fast and compare a lot. Talbeena needed ads that could showcase multiple products at once, bring back visitors who didn't buy, and keep sales steady between collection launches.",
     strategy:
-      "Optimized the mobile Shopify experience for under 2.2-second load times, launched lookalike audience targeting, and implemented direct 1-click WhatsApp order options.",
+      "Built a full-funnel Meta Ads system with dynamic product catalog ads for new audiences, retargeting for viewers and cart abandoners, and exclusive offers for past buyers with fresh monthly creatives.",
     execution:
-      "Restructured Facebook Advantage+ catalog ads, revamped product pages with social proof widgets, and introduced limited-time flash discount funnels.",
+      "Set up dynamic product catalog ads on Meta, created dedicated UGC reels and product shoots, redesigned the Shopify store for a smoother checkout, and ran Google Ads for high-intent search.",
     results: [
-      "2x increase in completed monthly orders in 60 days",
-      "Cart checkout drop-off decreased by 46%",
-      "Achieved average order value (AOV) of PKR 7,500+",
+      "PKR 3 Crore+ in total online sales generated",
+      "Monthly order volume doubled",
+      "One of BHQ's longest-running performance partnerships",
     ],
   },
   {

@@ -121,40 +121,48 @@ export default function AboutSection({ onOpenContact }: AboutSectionProps) {
   return (
     <section id="about" className="py-20 bg-white relative overflow-hidden border-b border-gray-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Eyebrow: WHO WE ARE */}
+        {/* Eyebrow: About BHQ */}
         <div className="mb-4">
           <span className="inline-block px-3.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider text-gray-600 bg-gray-100 border border-gray-200">
-            WHO WE ARE
+            About BHQ
           </span>
         </div>
 
-        {/* H2 Heading & Narrative */}
+        {/* H2 Heading & Narrative (Exact from Approved Content Page 2) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-14">
           <div className="lg:col-span-6">
             <h2 className="display-h2 text-gray-900">
-              <span className="font-light text-gray-700 block mb-1.5">Not Another Marketing Agency.</span>
+              <span className="font-light text-gray-700 block mb-1.5">More Than a</span>
               <span className="font-extrabold gradient-heading-accent">
-                Your Growth Team.
+                Marketing Media Agency.
               </span>
             </h2>
+            <div className="mt-6 p-5 rounded-2xl bg-orange-50/50 border border-orange-100/80 space-y-2 text-xs">
+              <p className="font-bold text-gray-900">
+                <span className="text-[#fb8e00]">Our Philosophy:</span> Good marketing should pay for itself. Every post, ad and campaign we run has a clear goal, and we measure it.
+              </p>
+              <p className="text-gray-600">
+                <span className="font-semibold text-gray-800">Our Mission:</span> To help Pakistani brands grow with honest, data-driven marketing and creative work that actually sells.
+              </p>
+            </div>
           </div>
 
           <div className="lg:col-span-6 space-y-3.5 pt-1">
             <p className="text-lead text-gray-900 font-semibold leading-relaxed">
-              Most agencies sell you posts, impressions and monthly reports nobody reads. We sell growth.
+              Brands Headquarter (BHQ) is a full-service digital marketing and creative agency based in Karachi, Pakistan. We help businesses get noticed online, win new customers and grow their sales.
             </p>
             <p className="text-body-standard text-gray-600">
-              Brands Headquarter is a full-service digital marketing agency in Pakistan where strategists, designers, content creators, media buyers and developers work as one team on your brand. No hand-offs between five vendors. No finger-pointing when numbers drop.
+              Most brands work with one team for ads, another for content and a third for their website. Nothing connects, and nobody owns the results. We fix that. At BHQ, strategy, creative, ads, websites and reporting all sit under one roof, with one team responsible for your growth.
             </p>
             <p className="text-body-standard text-gray-600">
-              We start with your business goals — more orders, lower cost per customer, a stronger brand — and work backwards to the content, campaigns and website that get you there. New brand or established name, we bring the plan and the people to move you forward.
+              We have worked with brands in almost every niche: fashion, kids wear, health and wellness, fitness, skincare, haircare, jewellery, eyewear, real estate, healthcare and more. Every brand is different, so we never use a copy-paste plan. We study your product, your customers and your numbers first, then build a plan that fits.
             </p>
             <div className="pt-2">
               <button
                 onClick={onOpenContact}
                 className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#fb8e00] hover:text-[#e07d00] transition-colors group"
               >
-                <span>How We Work</span>
+                <span>Work With Us</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </button>
             </div>
@@ -206,48 +214,58 @@ export default function AboutSection({ onOpenContact }: AboutSectionProps) {
           <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#fb8e00]/50 to-transparent" />
 
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 relative z-10 text-center items-center">
-            {/* Stat 1: 9+ */}
+            {/* Stat 1: PKR 3 Crore+ */}
             <div className="flex flex-col items-center group/stat">
-              <span className="text-3xl sm:text-4xl lg:text-[2.35rem] font-bold text-transparent bg-clip-text bg-gradient-to-r from-[#fb8e00] to-[#ffa21a] tracking-tight leading-none mb-2 group-hover/stat:scale-105 transition-transform duration-300">
-                <AnimatedStat value={9} suffix="+" duration={1600} />
-              </span>
-              <span className="text-xs font-medium text-gray-400 max-w-[130px]">
-                Years of Scaling Brands
-              </span>
-            </div>
-
-            {/* Stat 2: 200+ */}
-            <div className="flex flex-col items-center group/stat">
-              <span className="text-3xl sm:text-4xl lg:text-[2.35rem] font-bold text-transparent bg-clip-text bg-gradient-to-r from-[#ffffff] via-[#e5e7eb] to-[#fb8e00] tracking-tight leading-none mb-2 group-hover/stat:scale-105 transition-transform duration-300">
-                <AnimatedStat value={200} suffix="+" duration={1800} />
-              </span>
-              <span className="text-xs font-medium text-gray-400 max-w-[150px]">
-                Brands Scaled Across Pakistan &amp; GCC
-              </span>
-            </div>
-
-            {/* Stat 3: PKR 500M+ (Clean, inline, non-wrapping aesthetic) */}
-            <div className="flex flex-col items-center group/stat">
-              <div className="text-3xl sm:text-4xl lg:text-[2.35rem] font-bold text-transparent bg-clip-text bg-gradient-to-r from-[#fb8e00] via-[#ffb03a] to-[#ffffff] tracking-tight leading-none mb-2 group-hover/stat:scale-105 transition-transform duration-300 flex items-baseline justify-center whitespace-nowrap">
+              <div className="text-2xl sm:text-3xl lg:text-[2.1rem] font-bold text-transparent bg-clip-text bg-gradient-to-r from-[#fb8e00] to-[#ffa21a] tracking-tight leading-none mb-2 group-hover/stat:scale-105 transition-transform duration-300 flex items-baseline justify-center whitespace-nowrap">
                 <span className="text-xs sm:text-sm font-semibold tracking-wider text-orange-200/90 mr-1.5 uppercase select-none">
                   PKR
                 </span>
-                <AnimatedStat value={500} suffix="M+" duration={2000} />
+                <AnimatedStat value={3} suffix=" Crore+" duration={1600} />
               </div>
-              <span className="text-xs font-medium text-gray-400 max-w-[130px]">
-                Managed Ad Spend
+              <span className="text-xs font-medium text-gray-400 max-w-[150px]">
+                Sales generated for a single brand
               </span>
             </div>
 
-            {/* Stat 4: 93% (Client Retention) */}
+            {/* Stat 2: PKR 1 Crore */}
             <div className="flex flex-col items-center group/stat">
-              <span className="text-3xl sm:text-4xl lg:text-[2.35rem] font-bold text-transparent bg-clip-text bg-gradient-to-r from-[#ffffff] via-[#d1d5db] to-[#9ca3af] tracking-tight leading-none mb-2 group-hover/stat:scale-105 transition-transform duration-300">
-                <AnimatedStat value={93} suffix="%" duration={1700} />
-              </span>
-              <span className="text-xs font-medium text-gray-400 max-w-[130px]">
-                Client Retention Rate
+              <div className="text-2xl sm:text-3xl lg:text-[2.1rem] font-bold text-transparent bg-clip-text bg-gradient-to-r from-[#ffffff] via-[#e5e7eb] to-[#fb8e00] tracking-tight leading-none mb-2 group-hover/stat:scale-105 transition-transform duration-300 flex items-baseline justify-center whitespace-nowrap">
+                <span className="text-xs sm:text-sm font-semibold tracking-wider text-gray-300 mr-1.5 uppercase select-none">
+                  PKR
+                </span>
+                <AnimatedStat value={1} suffix=" Crore" duration={1800} />
+              </div>
+              <span className="text-xs font-medium text-gray-400 max-w-[150px]">
+                Sales in 1 month for a wellness brand
               </span>
             </div>
+
+            {/* Stat 3: 15+ */}
+            <div className="flex flex-col items-center group/stat">
+              <span className="text-3xl sm:text-4xl lg:text-[2.35rem] font-bold text-transparent bg-clip-text bg-gradient-to-r from-[#fb8e00] via-[#ffb03a] to-[#ffffff] tracking-tight leading-none mb-2 group-hover/stat:scale-105 transition-transform duration-300">
+                <AnimatedStat value={15} suffix="+" duration={1800} />
+              </span>
+              <span className="text-xs font-medium text-gray-400 max-w-[130px]">
+                Industries Served
+              </span>
+            </div>
+
+            {/* Stat 4: 7 */}
+            <div className="flex flex-col items-center group/stat">
+              <span className="text-3xl sm:text-4xl lg:text-[2.35rem] font-bold text-transparent bg-clip-text bg-gradient-to-r from-[#ffffff] via-[#d1d5db] to-[#9ca3af] tracking-tight leading-none mb-2 group-hover/stat:scale-105 transition-transform duration-300">
+                <AnimatedStat value={7} suffix="" duration={1500} />
+              </span>
+              <span className="text-xs font-medium text-gray-400 max-w-[150px]">
+                Core Services Under One Roof
+              </span>
+            </div>
+          </div>
+
+          {/* Platforms Line (Exact from PDF Page 2) */}
+          <div className="mt-6 pt-5 border-t border-white/10 text-center relative z-10">
+            <p className="text-xs text-gray-400 font-medium">
+              We run campaigns and build stores on <span className="text-white font-semibold">Meta</span>, <span className="text-white font-semibold">Google</span>, <span className="text-white font-semibold">TikTok</span>, and <span className="text-white font-semibold">Shopify</span>.
+            </p>
           </div>
         </div>
       </div>

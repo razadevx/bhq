@@ -20,19 +20,19 @@ const REVIEWS = [
   },
   {
     quote:
-      "Working with Brands Headquarter transformed our online orders. They redesigned our Shopify store for mobile conversions and scaled our Meta Advantage+ campaigns to 2x monthly volume without burning budget.",
-    author: "Hamza Tariq",
-    role: "Managing Director",
-    company: "Tebeena Wears",
-    result: "2x Monthly Orders",
+      "BHQ has played a big part in growing Talbeena Wears online. From the store to the ads to the creatives, they handle everything properly and keep pushing for better results. Our sales numbers speak for themselves.",
+    author: "Awais Lagari",
+    role: "Founder",
+    company: "Talbeena Wears (Kids Clothing)",
+    result: "PKR 3 Crore+ Sales",
   },
   {
     quote:
-      "Their in-house UGC team shot transformation reels and dermatologist reviews that lowered our customer acquisition cost (CPA) by 38%. The transparency in reporting is unmatched.",
-    author: "Ashraf Rehman",
-    role: "Founder & CEO",
+      "BHQ understood our products from day one. Their video ads and content built real trust with our customers, and our sales grew month after month. What I value most is how open they are with reporting. We always know where our money is going.",
+    author: "Zuhair Ashraf",
+    role: "Founder",
     company: "Ashraf Naturals",
-    result: "38% Lower CPA",
+    result: "PKR 1 Crore / Month",
   },
   {
     quote:

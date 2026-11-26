@@ -97,12 +97,20 @@ export default function ContactSection({ preselectedService }: ContactSectionPro
                   <span className="text-[11px] font-bold uppercase tracking-wider text-gray-400 block">
                     EMAIL
                   </span>
-                  <a
-                    href="mailto:bdm@brandsheadquarter.com"
-                    className="text-lg font-bold text-gray-900 hover:text-[#fb8e00] transition-colors"
-                  >
-                    bdm@brandsheadquarter.com
-                  </a>
+                  <div className="flex flex-col">
+                    <a
+                      href="mailto:hello@brandsheadquarter.com"
+                      className="text-base font-bold text-gray-900 hover:text-[#fb8e00] transition-colors"
+                    >
+                      hello@brandsheadquarter.com
+                    </a>
+                    <a
+                      href="mailto:bdm@brandsheadquarter.com"
+                      className="text-xs text-gray-500 hover:text-[#fb8e00] transition-colors mt-0.5"
+                    >
+                      Business inquiries: bdm@brandsheadquarter.com
+                    </a>
+                  </div>
                 </div>
               </div>
 
@@ -113,14 +121,15 @@ export default function ContactSection({ preselectedService }: ContactSectionPro
                 </div>
                 <div>
                   <span className="text-[11px] font-bold uppercase tracking-wider text-gray-400 block">
-                    PHONE
+                    PHONE &amp; WHATSAPP
                   </span>
                   <a
-                    href="tel:+923111173477"
+                    href="tel:+923394115515"
                     className="text-lg font-bold text-gray-900 hover:text-[#fb8e00] transition-colors"
                   >
-                    +92 311 117 3477
+                    +92 339 4115515
                   </a>
+                  <p className="text-xs text-gray-400">Main branch (Karachi)</p>
                 </div>
               </div>
 
@@ -134,7 +143,7 @@ export default function ContactSection({ preselectedService }: ContactSectionPro
                     OFFICE HOURS
                   </span>
                   <p className="text-base font-bold text-gray-900">
-                    Mon – Sat: 10 AM – 7 PM
+                    Monday to Saturday: 10 AM – 7 PM
                   </p>
                   <p className="text-xs text-gray-400">Pakistan Standard Time (PKT)</p>
                 </div>
@@ -162,33 +171,37 @@ export default function ContactSection({ preselectedService }: ContactSectionPro
               </span>
               <div className="flex items-center gap-3">
                 <a
-                  href="https://www.facebook.com/brandsheadquarter"
+                  href="https://www.facebook.com/share/16Rdm9bqDfv/"
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label="Facebook"
                   className="w-10 h-10 rounded-full border border-gray-200 bg-white flex items-center justify-center text-blue-600 hover:scale-105 transition-transform"
                 >
                   <Facebook className="w-4 h-4" />
                 </a>
                 <a
-                  href="https://www.instagram.com/brandsheadquarter"
+                  href="https://www.instagram.com/brandsheadquarter?cnvx=OWl1b3lwMmkxbGVm"
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label="Instagram"
                   className="w-10 h-10 rounded-full border border-gray-200 bg-white flex items-center justify-center text-zinc-800 hover:text-[#fb8e00] hover:scale-105 transition-transform"
                 >
                   <Instagram className="w-4 h-4" />
                 </a>
                 <a
-                  href="https://www.linkedin.com/company/brands-headquarter"
+                  href="https://www.linkedin.com/company/brands-headquarter/"
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label="LinkedIn"
                   className="w-10 h-10 rounded-full border border-gray-200 bg-white flex items-center justify-center text-blue-700 hover:scale-105 transition-transform"
                 >
                   <Linkedin className="w-4 h-4" />
                 </a>
                 <a
-                  href="https://wa.me/923111173477"
+                  href="https://wa.me/923394115515"
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label="WhatsApp"
                   className="w-10 h-10 rounded-full border border-gray-200 bg-white flex items-center justify-center text-emerald-500 hover:scale-105 transition-transform"
                 >
                   <MessageCircle className="w-4 h-4" />

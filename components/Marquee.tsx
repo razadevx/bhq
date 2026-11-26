@@ -3,7 +3,7 @@
 const BRANDS = [
   { name: "Atomic Muscles", category: "Fitness D2C", stat: "4.1x ROAS" },
   { name: "Scents N Stories", category: "Fragrance", stat: "PKR 40M+" },
-  { name: "Tebeena Wears", category: "Fashion & Apparel", stat: "2.4x Orders" },
+  { name: "Talbeena Wears", category: "Kids Clothing & Fashion", stat: "PKR 3 Crore+" },
   { name: "Ashraf Naturals", category: "Organic Skincare", stat: "-38% CPA" },
   { name: "Herbicure Naturals", category: "Health & Wellness", stat: "3.2x Reach" },
   { name: "Simfer Pakistan", category: "Home Appliances", stat: "5.2x Leads" },

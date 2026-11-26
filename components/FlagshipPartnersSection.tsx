@@ -2,7 +2,7 @@
 
 const TRUSTED_CLIENTS = [
   { name: "Atomic Muscles", tag: "Sports Nutrition · 4.1x ROAS", alt: "Atomic Muscles – Brands Headquarter client" },
-  { name: "Tebeena Wears", tag: "Fashion & Apparel · 2x Orders", alt: "Tebeena Wears – Brands Headquarter client" },
+  { name: "Talbeena Wears", tag: "Kids Clothing · PKR 3 Crore+ Sales", alt: "Talbeena Wears – Kids clothing brand" },
   { name: "Ashraf Naturals", tag: "Organic Skincare · -38% CPA", alt: "Ashraf Naturals – Brands Headquarter client" },
   { name: "Herbicure Naturals", tag: "Herbal Wellness · 3x Reach", alt: "Herbicure Naturals – Brands Headquarter client" },
   { name: "Bin Dawood", tag: "Enterprise Retail", alt: "Bin Dawood – Brands Headquarter client" },

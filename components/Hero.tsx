@@ -61,7 +61,7 @@ export default function Hero({ onOpenContact }: HeroProps) {
         <div className="mb-7 sm:mb-8">
           <div className="inline-flex items-center gap-2 sm:gap-2.5 px-3.5 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-medium tracking-wide text-gray-300 bg-white/[0.05] border border-white/10 backdrop-blur-md shadow-inner">
             <span className="w-1.5 h-1.5 rounded-full bg-[#fb8e00] animate-pulse" />
-            <span className="text-white font-semibold">Pakistan&apos;s Premier Performance &amp; Creative Agency</span>
+            <span className="text-white font-semibold">Full-Service Digital Marketing Agency · Karachi, Pakistan</span>
             <span className="hidden sm:inline text-white/20">•</span>
             <span className="hidden sm:inline text-gray-300">Meta &amp; Google Certified Partner</span>
           </div>
@@ -86,8 +86,7 @@ export default function Hero({ onOpenContact }: HeroProps) {
 
         {/* Punchy, Direct-Response Subheadline (+15px spacing: mb-8 sm:mb-10) */}
         <p className="text-xs sm:text-sm md:text-base text-gray-300 font-normal max-w-xl mx-auto leading-relaxed mb-8 sm:mb-10">
-          We engineer high-converting campaigns, conversion-first creative, and dedicated retention systems that turn customer attention into sustainable revenue.{" "}
-          <span className="text-[#ffffff] font-semibold">No juggling vendors. No excuses. Just measurable results.</span>
+          Brands Headquarter is your complete marketing partner. We plan your strategy, create your content, run your ads and track every rupee — so your brand scales in a way you can measure.
         </p>
 
         {/* High-Converting Agency Dual CTAs (+15px spacing: mb-7 sm:mb-9) */}
@@ -107,14 +106,12 @@ export default function Hero({ onOpenContact }: HeroProps) {
           </a>
         </div>
 
-        {/* Agency Social Proof & Trust Credentials (D2C & Enterprise removed, +15px spacing: pt-5 sm:pt-6) */}
+        {/* Agency Social Proof & Trust Credentials (Aligned with PDF Page 1) */}
         <div className="text-xs sm:text-[13px] text-gray-300 font-medium tracking-wide flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 pt-5 sm:pt-6 border-t border-white/10 w-full max-w-2xl">
           <span className="text-[#fb8e00] font-bold tracking-widest">★★★★★</span>
-          <span className="font-semibold text-white">200+ Brands Scaled</span>
+          <span className="font-semibold text-white">Trusted by brands in Kids Wear, Fashion, Wellness &amp; Real Estate</span>
           <span className="text-white/20">•</span>
-          <span className="font-semibold text-white">PKR 500M+ Ad Spend</span>
-          <span className="text-white/20">•</span>
-          <span className="text-gray-300">Lahore · Karachi · Islamabad</span>
+          <span className="text-gray-300">Main Branch: Karachi</span>
         </div>
       </div>
 

@@ -100,12 +100,12 @@ export default function RootLayout({
     address: {
       "@type": "PostalAddress",
       addressCountry: "PK",
-      addressLocality: "Lahore",
+      addressLocality: "Karachi",
     },
     sameAs: [
-      "https://www.facebook.com/brandsheadquarter",
-      "https://www.instagram.com/brandsheadquarter",
-      "https://www.linkedin.com/company/brands-headquarter",
+      "https://www.facebook.com/share/16Rdm9bqDfv/",
+      "https://www.instagram.com/brandsheadquarter?cnvx=OWl1b3lwMmkxbGVm",
+      "https://www.linkedin.com/company/brands-headquarter/",
     ],
   };
 
@@ -117,16 +117,16 @@ export default function RootLayout({
     priceRange: "$$",
     address: {
       "@type": "PostalAddress",
-      addressLocality: "Lahore",
-      addressRegion: "Punjab",
+      addressLocality: "Karachi",
+      addressRegion: "Sindh",
       addressCountry: "PK",
     },
     geo: {
       "@type": "GeoCoordinates",
-      latitude: 31.5204,
-      longitude: 74.3587,
+      latitude: 24.8607,
+      longitude: 67.0011,
     },
-    telephone: "+923111173477",
+    telephone: "+923394115515",
     openingHoursSpecification: [
       {
         "@type": "OpeningHoursSpecification",
