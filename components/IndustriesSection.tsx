@@ -8,7 +8,7 @@ import {
   Building2,
   UtensilsCrossed,
   Stethoscope,
-  Smile,
+  Tag,
   ArrowUpRight,
 } from "lucide-react";
 
@@ -76,7 +76,7 @@ const INDUSTRIES = [
   {
     name: "Lifestyle & Consumer Brands",
     desc: "Cultural positioning, omni-channel campaigns, retail shelf velocity, and memorable brand identity.",
-    icon: Smile,
+    icon: Tag,
     iconColor: "text-[#fb8e00]",
     bgColor: "bg-orange-50",
     badge: "Brand Affinity",

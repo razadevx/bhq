@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import {
-  Users2,
+  HeartHandshake,
   ShieldCheck,
   Target,
   BarChart3,
@@ -17,7 +17,7 @@ interface AboutSectionProps {
 // Realistic, professional corporate agency icons (NO AI sparkles or generic shapes)
 const VALUES = [
   {
-    icon: Users2,
+    icon: HeartHandshake,
     title: "Happiness",
     desc: "Happy, dedicated teams create extraordinary commercial results for your brand",
     iconColor: "text-[#fb8e00]",

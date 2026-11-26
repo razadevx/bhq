@@ -50,25 +50,20 @@ export default function Navbar({ onOpenContact }: NavbarProps) {
         }`}
       >
         <div className="flex items-center justify-between gap-4">
-          {/* Brand Logo Link */}
-          <Link href="/" className="flex items-center gap-2 group shrink-0">
-            <div className="relative w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center">
-              <Image
-                src={isScrolled ? "/images/brands-headquarter-logo.png" : "/images/brands-headquarter-logo-dark.png"}
-                alt="Brands Headquarter"
-                fill
-                sizes="36px"
-                className="object-contain"
-                priority
-              />
-            </div>
-            <span
-              className={`font-black text-sm sm:text-base tracking-tight ${
-                isScrolled ? "text-gray-900" : "text-white"
-              }`}
-            >
-              brands<span className="text-[#fb8e00]">headquarter</span>
-            </span>
+          {/* Real Brand Logo */}
+          <Link href="/" className="flex items-center group shrink-0">
+            <Image
+              src={
+                isScrolled
+                  ? "/images/brands-headquarter-logo-dark.png"
+                  : "/images/brands-headquarter-logo.png"
+              }
+              alt="Brands Headquarter"
+              width={160}
+              height={72}
+              priority
+              className="h-7 sm:h-8 md:h-9 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+            />
           </Link>
 
           {/* Desktop Nav Links */}

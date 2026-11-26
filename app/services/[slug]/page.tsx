@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Metadata } from "next";
-import { ArrowLeft, ArrowRight, CheckCircle2, AlertCircle, Sparkles, PhoneCall } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2, AlertCircle, Target, PhoneCall } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
@@ -188,7 +188,7 @@ export default function SingleServicePage({ params }: ServicePageProps) {
           {/* What You Get Box */}
           <div className="p-8 sm:p-10 rounded-3xl bg-gradient-to-r from-orange-50 via-white to-orange-50/40 border border-orange-200/70">
             <div className="flex items-center gap-2 text-[#fb8e00] mb-3">
-              <Sparkles className="w-5 h-5" />
+              <Target className="w-5 h-5" />
               <span className="text-xs font-bold uppercase tracking-wider">
                 MEASURABLE OUTCOME
               </span>

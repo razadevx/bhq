@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import {
   Instagram,
@@ -21,10 +22,14 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 sm:gap-12 pb-16 border-b border-white/10">
           {/* Column 1: Brand Info & Socials */}
           <div className="lg:col-span-4 space-y-5">
-            <Link href="/" className="inline-flex items-center gap-2">
-              <span className="text-2xl font-black text-white tracking-tight">
-                brands<span className="text-[#fb8e00]">headquarter</span>
-              </span>
+            <Link href="/" className="inline-flex items-center group">
+              <Image
+                src="/images/brands-headquarter-logo.png"
+                alt="Brands Headquarter"
+                width={180}
+                height={82}
+                className="h-10 w-auto object-contain transition-transform group-hover:scale-105"
+              />
             </Link>
 
             <p className="text-xs sm:text-sm text-gray-400 leading-relaxed max-w-sm">

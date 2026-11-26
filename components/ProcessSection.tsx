@@ -1,6 +1,6 @@
 "use client";
 
-import { Search, Compass, Rocket, Sliders, Flame } from "lucide-react";
+import { Search, Compass, Rocket, Sliders, TrendingUp } from "lucide-react";
 
 const STEPS = [
   {
@@ -39,7 +39,7 @@ const STEPS = [
     step: "05",
     title: "5. Scale",
     name: "Scale",
-    icon: Flame,
+    icon: TrendingUp,
     desc: "Once we find what wins, we pour fuel on it — more budget, more channels, more cities.",
     tag: "Scale",
   },
