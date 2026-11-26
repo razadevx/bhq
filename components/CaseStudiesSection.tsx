@@ -1,163 +1,59 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowUpRight, TrendingUp, X, CheckCircle2 } from "lucide-react";
+import Link from "next/link";
+import { ArrowUpRight, ArrowRight, CheckCircle2, X } from "lucide-react";
+import { CASE_STUDIES_DATA, CaseStudyItem } from "@/lib/case-studies-data";
 
 interface CaseStudiesProps {
   onOpenContact: (brandCase?: string) => void;
 }
 
-interface CaseStudy {
-  id: string;
-  brand: string;
-  industry: string;
-  highlightMetric: string;
-  metricLabel: string;
-  service: string;
-  summary: string;
-  challenge: string;
-  strategy: string;
-  execution: string;
-  results: string[];
-}
-
-const CASE_STUDIES: CaseStudy[] = [
-  {
-    id: "atomic-muscles",
-    brand: "Atomic Muscles",
-    industry: "Health & Sports Nutrition",
-    highlightMetric: "4.1x ROAS",
-    metricLabel: "Achieved in 90 Days",
-    service: "E-commerce growth & performance marketing",
-    summary:
-      "Scaled Pakistan's leading fitness supplements brand by overhauling creative hooks, setting up server-side Meta CAPI, and deploying multi-tier retargeting.",
-    challenge:
-      "Customer acquisition costs were skyrocketing, and ad fatigue resulted in a low 1.8x ROAS with disjointed creative testing.",
-    strategy:
-      "Re-engineered UGC video creatives targeting gym-goers, created a high-converting bundle offer on Shopify, and scaled Meta Advantage+ campaigns.",
-    execution:
-      "Produced 24 direct-response UGC reels with fitness influencers, installed server-side CAPI for zero signal loss, and launched rapid iteration creative sprints.",
-    results: [
-      "ROAS surged from 1.8x to 4.1x within 90 days",
-      "+310% increase in monthly gross order volume",
-      "Over 40% repeat order rate driven by automated email flows",
-    ],
-  },
-  {
-    id: "talbeena-wears",
-    brand: "Talbeena Wears",
-    industry: "Kids Clothing & Fashion / E-commerce",
-    highlightMetric: "PKR 3 Crore+",
-    metricLabel: "Online Sales Generated",
-    service: "Meta Ads · Google Ads · Creative Production · Shopify Store",
-    summary:
-      "Talbeena Wears is an online kids clothing brand selling collections across Pakistan. BHQ scaled their online sales past PKR 3 Crore and doubled monthly orders.",
-    challenge:
-      "Kids wear buyers scroll fast and compare a lot. Talbeena needed ads that could showcase multiple products at once, bring back visitors who didn't buy, and keep sales steady between collection launches.",
-    strategy:
-      "Built a full-funnel Meta Ads system with dynamic product catalog ads for new audiences, retargeting for viewers and cart abandoners, and exclusive offers for past buyers with fresh monthly creatives.",
-    execution:
-      "Set up dynamic product catalog ads on Meta, created dedicated UGC reels and product shoots, redesigned the Shopify store for a smoother checkout, and ran Google Ads for high-intent search.",
-    results: [
-      "PKR 3 Crore+ in total online sales generated",
-      "Monthly order volume doubled",
-      "One of BHQ's longest-running performance partnerships",
-    ],
-  },
-  {
-    id: "ashraf-naturals",
-    brand: "Ashraf Naturals",
-    industry: "Organic Skincare & Wellness",
-    highlightMetric: "38% Lower CPA",
-    metricLabel: "Customer Acquisition Cost",
-    service: "Digital ads & customer acquisition",
-    summary:
-      "Lowered acquisition cost while expanding into nationwide delivery across 40+ Pakistani cities with targeted TikTok & Meta campaigns.",
-    challenge:
-      "Audience skepticism regarding organic claims was leading to expensive customer acquisition costs.",
-    strategy:
-      "Shot authentic UGC dermatologist reviews and customer transformation reels focusing on real results and cash-on-delivery trust badges.",
-    execution:
-      "Deployed high-intent TikTok Spark Ads, launched before/after video hooks, and set up automated SMS abandoned cart recovery sequences.",
-    results: [
-      "Customer Acquisition Cost (CPA) dropped by 38%",
-      "TikTok Ads generated 4.8x ROAS on top-selling bundles",
-      "Over 12,000 new verified customers acquired in 6 months",
-    ],
-  },
-  {
-    id: "herbicure-naturals",
-    brand: "Herbicure Naturals",
-    industry: "Herbal Remedies & Personal Care",
-    highlightMetric: "3x",
-    metricLabel: "Instagram Reach",
-    service: "Brand growth & creative marketing",
-    summary:
-      "Rebranding visual assets and executing high-velocity reel content that turned organic reach into an automated customer acquisition flywheel.",
-    challenge:
-      "Outdated brand presence and low engagement on social channels with stiff competition in herbal skincare.",
-    strategy:
-      "Full packaging redesign, aesthetic brand guidelines, and high-frequency lifestyle video content combined with Google Performance Max ads.",
-    execution:
-      "Created 30 aesthetic lifestyle reels per month, ran influencer product seeding campaigns, and paired viral reels with retargeting ads.",
-    results: [
-      "3x Instagram organic reach and engagement within 120 days",
-      "Compound +150,000 active social followers gained",
-      "Google Search impression share reached 74% in target categories",
-    ],
-  },
-];
-
 export default function CaseStudiesSection({ onOpenContact }: CaseStudiesProps) {
-  const [selectedCase, setSelectedCase] = useState<CaseStudy | null>(null);
+  const [selectedCase, setSelectedCase] = useState<CaseStudyItem | null>(null);
 
   return (
-    <section id="case-studies" className="py-24 bg-gray-50/50 relative border-b border-gray-100">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header (Exact from PDF Page 6) */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
-          <div className="max-w-3xl">
-            {/* Eyebrow Pill */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-gray-200 bg-white mb-4 shadow-2xs">
-              <span className="w-2 h-2 rounded-full bg-[#fb8e00]" />
-              <span className="text-[11px] font-bold uppercase tracking-wider text-gray-700">
-                PROVEN RESULTS
+    <section id="case-studies" className="py-24 bg-white relative overflow-hidden border-b border-gray-100">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        {/* Section Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+          <div>
+            <div className="mb-4">
+              <span className="inline-block px-4 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider text-gray-600 bg-gray-100 border border-gray-200">
+                PROVEN RESULTS · 7 SUCCESS STORIES
               </span>
             </div>
-
-            {/* H2 Heading */}
             <h2 className="display-h2 text-gray-900">
-              <span className="font-light text-gray-700">Real Brands. Real Numbers. </span>
-              <span className="font-extrabold gradient-heading-accent-warm">
-                Real Growth.
+              <span className="font-light text-gray-700 block mb-1.5">Real Brands. Real Ad Spend.</span>
+              <span className="font-extrabold gradient-heading-accent">
+                Real Numbers.
               </span>
             </h2>
-
-            {/* Subtitle */}
-            <p className="mt-4 text-lead text-gray-600">
-              We&apos;d rather show you than tell you. Here&apos;s what happened when these brands trusted us with their growth.
+            <p className="mt-3 text-lead text-gray-600 max-w-2xl">
+              We don&apos;t share vanity metrics. Here is what happens when strategy, creative, and performance marketing execute together.
             </p>
           </div>
 
-          <button
-            onClick={() => onOpenContact("All Case Studies")}
-            className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[#fb8e00] hover:text-[#e07d00] transition-colors group self-start md:self-end"
-          >
-            <span>See All Case Studies</span>
-            <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-          </button>
+          <div className="flex items-center gap-3">
+            <Link
+              href="/case-studies"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-[#010101] text-white hover:bg-zinc-800 shadow-xs hover:shadow-md transition-all duration-300"
+            >
+              <span>All 7 Case Studies</span>
+              <ArrowRight className="w-3.5 h-3.5 text-[#fb8e00]" />
+            </Link>
+          </div>
         </div>
 
-        {/* 4 Case Studies Grid (Exact from PDF Page 6 Table) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {CASE_STUDIES.map((study) => (
+        {/* Case Studies Grid (Show all 7 case studies cleanly) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          {CASE_STUDIES_DATA.map((study) => (
             <div
               key={study.id}
-              onClick={() => setSelectedCase(study)}
-              className="group cursor-pointer rounded-3xl bg-white border border-gray-200/90 hover:border-[#fb8e00]/60 p-7 flex flex-col justify-between hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 relative overflow-hidden"
+              className="group rounded-3xl bg-white border border-gray-200/90 hover:border-[#fb8e00]/60 p-7 flex flex-col justify-between hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 relative overflow-hidden"
             >
               <div>
-                {/* Result Highlight First (Per PDF Page 6 instructions) */}
+                {/* Result Highlight First */}
                 <div className="mb-4">
                   <span className="text-3xl sm:text-4xl font-extrabold text-[#fb8e00] tracking-tight block">
                     {study.highlightMetric}
@@ -174,42 +70,71 @@ export default function CaseStudiesSection({ onOpenContact }: CaseStudiesProps) 
                 </div>
 
                 {/* Brand Name as H3 */}
-                <h3 className="text-xl sm:text-2xl font-bold text-gray-900 group-hover:text-[#fb8e00] transition-colors mb-2">
-                  {study.brand}
-                </h3>
+                <Link href={`/case-studies/${study.slug}`} className="block">
+                  <h3 className="text-xl sm:text-2xl font-bold text-gray-900 group-hover:text-[#fb8e00] transition-colors mb-2">
+                    {study.brand}
+                  </h3>
+                </Link>
 
                 <p className="text-xs font-semibold text-gray-500 mb-3">
                   What we did: <span className="text-gray-800">{study.service}</span>
                 </p>
 
-                <p className="text-xs text-gray-600 line-clamp-3 leading-relaxed font-normal">
-                  {study.summary}
+                <p className="text-xs text-gray-600 line-clamp-3 leading-relaxed font-normal mb-6">
+                  {study.aboutBrand}
                 </p>
               </div>
 
-              {/* Card Footer */}
-              <div className="pt-5 mt-6 border-t border-gray-100 flex items-center justify-between text-xs font-bold text-[#fb8e00]">
-                <span>Challenge → Strategy → Results</span>
-                <span className="w-7 h-7 rounded-full bg-orange-50 group-hover:bg-[#fb8e00] group-hover:text-white flex items-center justify-center transition-colors">
+              {/* Card Footer with Quick Modal or Full Page navigation */}
+              <div className="pt-5 mt-4 border-t border-gray-100 flex items-center justify-between text-xs font-bold text-[#fb8e00]">
+                <Link
+                  href={`/case-studies/${study.slug}`}
+                  className="hover:underline flex items-center gap-1"
+                >
+                  <span>Read Full Case Study</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => setSelectedCase(study)}
+                  className="w-7 h-7 rounded-full bg-orange-50 group-hover:bg-[#fb8e00] group-hover:text-white flex items-center justify-center transition-colors"
+                  aria-label={`Preview ${study.brand} case study`}
+                >
                   <ArrowUpRight className="w-3.5 h-3.5" />
-                </span>
+                </button>
               </div>
             </div>
           ))}
         </div>
 
-        {/* Bottom CTA Row (Exact from PDF Page 6) */}
-        <div className="mt-12 text-center">
-          <button
-            onClick={() => onOpenContact("Custom Case Study Walkthrough")}
-            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-xs sm:text-sm font-bold bg-[#fb8e00] text-white hover:bg-[#e07d00] shadow-lg shadow-[#fb8e00]/25 hover:scale-[1.02] active:scale-[0.98] transition-all"
-          >
-            <span>See All Case Studies →</span>
-          </button>
+        {/* Bottom CTA Row */}
+        <div className="mt-14 p-6 sm:p-8 rounded-3xl bg-zinc-900 text-white flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+          <div>
+            <h4 className="text-lg sm:text-xl font-bold text-white">
+              Want results like these for your brand?
+            </h4>
+            <p className="text-xs sm:text-sm text-gray-400 mt-1">
+              Let&apos;s review your current marketing and show you where your biggest revenue opportunities are.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <Link
+              href="/case-studies"
+              className="shrink-0 inline-flex items-center gap-2 px-5 py-3 rounded-full text-xs sm:text-sm font-bold bg-white/[0.08] text-white hover:bg-white/15 transition-all"
+            >
+              <span>All 7 Case Studies</span>
+            </Link>
+            <button
+              onClick={() => onOpenContact("Case Studies Consultation")}
+              className="shrink-0 inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs sm:text-sm font-bold bg-[#fb8e00] text-white hover:bg-[#e07d00] shadow-md shadow-[#fb8e00]/25 hover:scale-[1.02] active:scale-[0.98] transition-all"
+            >
+              <span>Book Strategy Call →</span>
+            </button>
+          </div>
         </div>
       </div>
 
-      {/* Case Study Detail Modal (Challenge -> Strategy -> Execution -> Results) */}
+      {/* Case Study Quick Preview Modal */}
       {selectedCase && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in">
           <div className="relative w-full max-w-2xl bg-white rounded-3xl p-6 sm:p-9 shadow-2xl max-h-[90vh] overflow-y-auto border border-gray-100">
@@ -223,58 +148,66 @@ export default function CaseStudiesSection({ onOpenContact }: CaseStudiesProps) 
 
             {/* Modal Header */}
             <div className="mb-6">
-              <span className="text-[11px] font-bold px-3 py-1 rounded-full bg-orange-50 text-[#fb8e00]">
+              <span className="text-[11px] font-bold px-3 py-1 rounded-full bg-orange-50 text-[#fb8e00] uppercase tracking-wider">
                 {selectedCase.industry}
               </span>
-              <h3 className="text-2xl sm:text-3xl font-black text-gray-900 mt-3">
+              <h3 className="text-2xl sm:text-3xl font-extrabold text-gray-900 mt-3 mb-1">
                 {selectedCase.brand}
               </h3>
-              <p className="text-xs sm:text-sm font-medium text-gray-500 mt-1">
+              <p className="text-sm font-medium text-gray-500">
                 {selectedCase.service}
               </p>
-              <div className="mt-4 p-4 rounded-2xl bg-orange-50/60 border border-orange-100 flex items-center justify-between">
-                <span className="text-xs font-bold text-gray-700">Key Outcome:</span>
-                <span className="text-xl font-black text-[#fb8e00]">
-                  {selectedCase.highlightMetric} ({selectedCase.metricLabel})
-                </span>
-              </div>
             </div>
 
-            {/* Step-by-Step Breakdown */}
-            <div className="space-y-4 text-xs sm:text-sm">
-              <div className="p-4 rounded-2xl bg-gray-50 border border-gray-100">
-                <h4 className="font-bold text-gray-900 mb-1 flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-rose-500" />
-                  1. The Challenge
+            {/* Big Stat Callout */}
+            <div className="p-4 rounded-2xl bg-gray-50 border border-gray-100 mb-6 flex items-center justify-between">
+              <div>
+                <span className="text-xs text-gray-500 font-semibold block uppercase">
+                  {selectedCase.metricLabel}
+                </span>
+                <span className="text-3xl font-extrabold text-[#fb8e00]">
+                  {selectedCase.highlightMetric}
+                </span>
+              </div>
+              <Link
+                href={`/case-studies/${selectedCase.slug}`}
+                className="text-xs font-bold text-gray-900 hover:text-[#fb8e00] flex items-center gap-1"
+              >
+                <span>Full Page View</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+
+            {/* Challenge -> Strategy -> Results Breakdown */}
+            <div className="space-y-5 text-sm text-gray-700 leading-relaxed mb-6">
+              <div>
+                <h4 className="font-bold text-gray-900 text-xs uppercase tracking-wider mb-1 text-red-600">
+                  The Challenge
                 </h4>
-                <p className="text-gray-600 leading-relaxed">{selectedCase.challenge}</p>
+                <p className="text-xs sm:text-sm text-gray-600">{selectedCase.challenge}</p>
               </div>
 
-              <div className="p-4 rounded-2xl bg-gray-50 border border-gray-100">
-                <h4 className="font-bold text-gray-900 mb-1 flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
-                  2. Growth Strategy
+              <div>
+                <h4 className="font-bold text-gray-900 text-xs uppercase tracking-wider mb-1 text-[#fb8e00]">
+                  The Strategy &amp; Execution
                 </h4>
-                <p className="text-gray-600 leading-relaxed">{selectedCase.strategy}</p>
+                <p className="text-xs sm:text-sm text-gray-600 mb-2">{selectedCase.strategy}</p>
+                <ul className="space-y-1 text-xs text-gray-600 list-disc list-inside">
+                  {selectedCase.whatWeDid.map((action, aIdx) => (
+                    <li key={aIdx}>{action}</li>
+                  ))}
+                </ul>
               </div>
 
-              <div className="p-4 rounded-2xl bg-gray-50 border border-gray-100">
-                <h4 className="font-bold text-gray-900 mb-1 flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#fb8e00]" />
-                  3. Execution Details
+              <div>
+                <h4 className="font-bold text-gray-900 text-xs uppercase tracking-wider mb-2 text-emerald-600">
+                  Key Results &amp; Impact
                 </h4>
-                <p className="text-gray-600 leading-relaxed">{selectedCase.execution}</p>
-              </div>
-
-              <div className="p-4 rounded-2xl bg-emerald-50/60 border border-emerald-100">
-                <h4 className="font-bold text-emerald-900 mb-2 flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                  4. Measurable Results
-                </h4>
-                <ul className="space-y-1.5">
-                  {selectedCase.results.map((res, i) => (
-                    <li key={i} className="flex items-start gap-2 text-emerald-800 font-medium">
-                      <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                <p className="text-xs sm:text-sm text-gray-600 mb-2">{selectedCase.results}</p>
+                <ul className="space-y-2">
+                  {selectedCase.resultsHighlights.map((res, rIdx) => (
+                    <li key={rIdx} className="flex items-start gap-2 text-xs sm:text-sm text-gray-700">
+                      <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
                       <span>{res}</span>
                     </li>
                   ))}
@@ -282,17 +215,23 @@ export default function CaseStudiesSection({ onOpenContact }: CaseStudiesProps) 
               </div>
             </div>
 
-            {/* Modal CTA */}
-            <div className="mt-6 pt-5 border-t border-gray-100 flex items-center justify-between">
-              <span className="text-xs text-gray-500">Want similar results for your store?</span>
+            {/* Modal Bottom Actions */}
+            <div className="pt-4 border-t border-gray-100 flex flex-wrap items-center justify-between gap-3">
+              <Link
+                href={`/case-studies/${selectedCase.slug}`}
+                className="text-xs font-bold text-gray-900 hover:text-[#fb8e00]"
+              >
+                Go to Dedicated Page →
+              </Link>
               <button
                 onClick={() => {
+                  const brand = selectedCase.brand;
                   setSelectedCase(null);
-                  onOpenContact(`Case Study: ${selectedCase.brand}`);
+                  onOpenContact(`Case Study: ${brand}`);
                 }}
-                className="px-5 py-2.5 rounded-full text-xs font-bold bg-[#fb8e00] text-white hover:bg-[#e07d00] shadow-xs transition-colors"
+                className="px-6 py-2.5 rounded-full text-xs font-bold bg-[#fb8e00] text-white hover:bg-[#e07d00] shadow-md shadow-[#fb8e00]/25 transition-all"
               >
-                Discuss My Brand →
+                Scale Your Brand Like This →
               </button>
             </div>
           </div>

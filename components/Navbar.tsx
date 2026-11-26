@@ -6,7 +6,7 @@ import Link from "next/link";
 import { Menu, X, ArrowRight, FileText } from "lucide-react";
 
 interface NavbarProps {
-  onOpenContact: (service?: string) => void;
+  onOpenContact?: (service?: string) => void;
 }
 
 export default function Navbar({ onOpenContact }: NavbarProps) {
@@ -21,59 +21,66 @@ export default function Navbar({ onOpenContact }: NavbarProps) {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  const handleContactClick = (service?: string) => {
+    if (onOpenContact) {
+      onOpenContact(service);
+    } else {
+      window.location.href = "/#contact";
+    }
+  };
+
   const navLinks = [
-    { label: "Home", href: "#hero" },
-    { label: "About", href: "#about" },
-    { label: "Services", href: "#services" },
-    { label: "Industries", href: "#industries" },
-    { label: "Our Work", href: "#case-studies" },
-    { label: "Client Portal", href: "#portal" },
-    { label: "Contact", href: "#contact" },
+    { label: "Home", href: "/#hero" },
+    { label: "About", href: "/#about" },
+    { label: "Services", href: "/services" },
+    { label: "Industries", href: "/#industries" },
+    { label: "Our Work", href: "/case-studies" },
+    { label: "Client Portal", href: "/#portal" },
+    { label: "Contact", href: "/#contact" },
   ];
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 flex flex-col items-center pointer-events-none px-3 sm:px-6 transition-all duration-500 ease-out">
-      {/* Floating Capsule Bar */}
+      {/* Floating Glass Capsule Navbar */}
       <div
-        className={`pointer-events-auto w-full transition-all duration-500 ease-out ${
+        className={`pointer-events-auto mt-3 sm:mt-4 w-full max-w-6xl rounded-full transition-all duration-500 ease-out px-4 sm:px-6 py-2.5 sm:py-3 border ${
           isScrolled
-            ? "mt-2.5 sm:mt-3 max-w-5xl rounded-full bg-white/90 backdrop-blur-xl border border-gray-200/90 px-4 sm:px-6 py-2 sm:py-2.5 shadow-xl shadow-black/5 ring-1 ring-black/5 text-[#010101]"
-            : "mt-3.5 sm:mt-5 max-w-7xl rounded-full bg-[#010101]/80 backdrop-blur-xl border border-white/10 px-5 sm:px-8 py-3 sm:py-3.5 shadow-2xl shadow-black/40 text-white"
+            ? "bg-white/85 backdrop-blur-xl border-gray-200/80 shadow-[0_8px_30px_rgb(0,0,0,0.08)] text-gray-900"
+            : "bg-[#010101]/60 backdrop-blur-md border-white/10 text-white"
         }`}
       >
         <div className="flex items-center justify-between gap-4">
-          {/* Real Brand Logo */}
-          <Link href="#hero" className="flex items-center group shrink-0">
-            <Image
-              src={
-                isScrolled
-                  ? "/images/brands-headquarter-logo-dark.png"
-                  : "/images/brands-headquarter-logo.png"
-              }
-              alt="Brands Headquarter"
-              width={160}
-              height={72}
-              priority
-              className="h-7 sm:h-8 md:h-9 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
-            />
+          {/* Brand Logo Link */}
+          <Link href="/" className="flex items-center gap-2 group shrink-0">
+            <div className="relative w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center">
+              <Image
+                src={isScrolled ? "/images/brands-headquarter-logo.png" : "/images/brands-headquarter-logo-dark.png"}
+                alt="Brands Headquarter"
+                fill
+                sizes="36px"
+                className="object-contain"
+                priority
+              />
+            </div>
+            <span
+              className={`font-black text-sm sm:text-base tracking-tight ${
+                isScrolled ? "text-gray-900" : "text-white"
+              }`}
+            >
+              brands<span className="text-[#fb8e00]">headquarter</span>
+            </span>
           </Link>
 
-          {/* Desktop Nav - Clean Centered Navigation Links */}
-          <nav
-            className={`hidden lg:flex items-center gap-1 px-3.5 py-1.5 rounded-full border backdrop-blur-xs transition-colors duration-300 ${
-              isScrolled
-                ? "bg-gray-100/70 border-gray-200/80"
-                : "bg-white/[0.06] border-white/10"
-            }`}
-          >
+          {/* Desktop Nav Links */}
+          <nav className="hidden lg:flex items-center gap-1 xl:gap-2">
             {navLinks.map((link) => (
               <a
                 key={link.label}
                 href={link.href}
-                className={`px-3.5 py-1 text-xs font-semibold rounded-full transition-all duration-200 ${
+                className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-colors duration-200 ${
                   isScrolled
-                    ? "text-gray-700 hover:text-[#fb8e00] hover:bg-white"
-                    : "text-gray-300 hover:text-[#fb8e00] hover:bg-white/10"
+                    ? "text-gray-700 hover:text-[#fb8e00] hover:bg-gray-100/70"
+                    : "text-gray-200 hover:text-white hover:bg-white/10"
                 }`}
               >
                 {link.label}
@@ -85,7 +92,7 @@ export default function Navbar({ onOpenContact }: NavbarProps) {
           <div className="hidden sm:flex items-center gap-2.5 shrink-0">
             {/* Free Audit Button */}
             <button
-              onClick={() => onOpenContact("Free Brand Audit")}
+              onClick={() => handleContactClick("Free Brand Audit")}
               className={`inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs font-bold border transition-all duration-300 shadow-xs hover:shadow-sm ${
                 isScrolled
                   ? "border-gray-300/90 bg-white hover:border-[#fb8e00] hover:text-[#fb8e00] text-gray-800"
@@ -98,7 +105,7 @@ export default function Navbar({ onOpenContact }: NavbarProps) {
 
             {/* Let's Talk Button */}
             <button
-              onClick={() => onOpenContact("General Inquiry")}
+              onClick={() => handleContactClick("General Inquiry")}
               className={`group inline-flex items-center gap-2 px-5 sm:px-6 py-2 sm:py-2.5 rounded-full text-xs font-bold transition-all duration-300 shadow-sm hover:shadow-lg hover:shadow-[#fb8e00]/25 ${
                 isScrolled
                   ? "bg-[#010101] text-white hover:bg-[#fb8e00]"
@@ -113,7 +120,7 @@ export default function Navbar({ onOpenContact }: NavbarProps) {
           {/* Mobile Menu Toggle Button */}
           <div className="flex items-center gap-2 lg:hidden">
             <button
-              onClick={() => onOpenContact("Free Brand Audit")}
+              onClick={() => handleContactClick("Free Brand Audit")}
               className={`px-3 py-1.5 rounded-full text-[11px] font-bold border ${
                 isScrolled
                   ? "border-gray-200 bg-white text-gray-800"
@@ -155,7 +162,7 @@ export default function Navbar({ onOpenContact }: NavbarProps) {
               <button
                 onClick={() => {
                   setMobileMenuOpen(false);
-                  onOpenContact("Free Brand Audit");
+                  handleContactClick("Free Brand Audit");
                 }}
                 className="w-full flex items-center justify-center gap-2 py-3 rounded-full text-sm font-bold border border-white/20 bg-white/5 text-white shadow-xs"
               >
@@ -165,7 +172,7 @@ export default function Navbar({ onOpenContact }: NavbarProps) {
               <button
                 onClick={() => {
                   setMobileMenuOpen(false);
-                  onOpenContact("General Inquiry");
+                  handleContactClick("General Inquiry");
                 }}
                 className="w-full flex items-center justify-center gap-2 py-3 rounded-full text-sm font-bold bg-[#fb8e00] text-white shadow-lg shadow-[#fb8e00]/25"
               >

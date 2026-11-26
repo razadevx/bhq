@@ -1,167 +1,164 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
-import { Facebook, Instagram, Linkedin, MessageCircle, MapPin, Mail, Phone } from "lucide-react";
+import {
+  Instagram,
+  Facebook,
+  Linkedin,
+  Mail,
+  Phone,
+  ArrowUpRight,
+  ShieldCheck,
+} from "lucide-react";
 
 export default function Footer() {
-  const currentYear = 2026;
+  const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-[#0c0c12] text-gray-400 border-t border-white/10 pt-20 pb-12 relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-16 border-b border-white/10">
-          {/* Column 1: Brand & Bio (Exact from PDF Page 8) */}
-          <div className="lg:col-span-4 space-y-4">
-            <Link href="#hero" className="inline-flex items-center group">
-              <Image
-                src="/images/brands-headquarter-logo.png"
-                alt="Brands Headquarter"
-                width={180}
-                height={82}
-                className="h-10 w-auto object-contain transition-transform group-hover:scale-105"
-              />
+    <footer className="bg-[#010101] text-gray-300 pt-20 pb-12 border-t border-white/10 select-none">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Main 4-Column Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 sm:gap-12 pb-16 border-b border-white/10">
+          {/* Column 1: Brand Info & Socials */}
+          <div className="lg:col-span-4 space-y-5">
+            <Link href="/" className="inline-flex items-center gap-2">
+              <span className="text-2xl font-black text-white tracking-tight">
+                brands<span className="text-[#fb8e00]">headquarter</span>
+              </span>
             </Link>
 
-            <p className="text-xs sm:text-sm font-semibold text-white/90">
-              We Build Brands. We Engineer Growth.
+            <p className="text-xs sm:text-sm text-gray-400 leading-relaxed max-w-sm">
+              Pakistan&apos;s full-service digital marketing agency. We plan the strategy, create the content, run the ads, and engineer sustainable revenue growth.
             </p>
 
-            <p className="text-xs text-gray-400 leading-relaxed max-w-sm">
-              A full-service digital marketing agency helping ambitious brands across Pakistan grow through performance marketing, creative production, branding and technology.
-            </p>
-
-            <div className="pt-2 flex items-center gap-3">
-              <a
-                href="https://www.facebook.com/share/16Rdm9bqDfv/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Facebook"
-                className="w-8 h-8 rounded-full bg-white/5 border border-white/10 hover:bg-[#fb8e00] hover:text-white hover:border-[#fb8e00] flex items-center justify-center transition-colors text-gray-400"
-              >
-                <Facebook className="w-3.5 h-3.5" />
-              </a>
+            {/* Official Social Links */}
+            <div className="flex items-center gap-3 pt-2">
               <a
                 href="https://www.instagram.com/brandsheadquarter?cnvx=OWl1b3lwMmkxbGVm"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Instagram"
-                className="w-8 h-8 rounded-full bg-white/5 border border-white/10 hover:bg-[#fb8e00] hover:text-white hover:border-[#fb8e00] flex items-center justify-center transition-colors text-gray-400"
+                aria-label="Brands Headquarter Instagram"
+                className="w-9 h-9 rounded-full bg-white/5 hover:bg-[#fb8e00] text-gray-300 hover:text-white flex items-center justify-center transition-all duration-300"
               >
-                <Instagram className="w-3.5 h-3.5" />
+                <Instagram className="w-4 h-4" />
+              </a>
+              <a
+                href="https://www.facebook.com/share/16Rdm9bqDfv/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Brands Headquarter Facebook"
+                className="w-9 h-9 rounded-full bg-white/5 hover:bg-[#fb8e00] text-gray-300 hover:text-white flex items-center justify-center transition-all duration-300"
+              >
+                <Facebook className="w-4 h-4" />
               </a>
               <a
                 href="https://www.linkedin.com/company/brands-headquarter/"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="LinkedIn"
-                className="w-8 h-8 rounded-full bg-white/5 border border-white/10 hover:bg-[#fb8e00] hover:text-white hover:border-[#fb8e00] flex items-center justify-center transition-colors text-gray-400"
+                aria-label="Brands Headquarter LinkedIn"
+                className="w-9 h-9 rounded-full bg-white/5 hover:bg-[#fb8e00] text-gray-300 hover:text-white flex items-center justify-center transition-all duration-300"
               >
-                <Linkedin className="w-3.5 h-3.5" />
+                <Linkedin className="w-4 h-4" />
               </a>
-              <a
-                href="https://wa.me/923394115515"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="WhatsApp"
-                className="w-8 h-8 rounded-full bg-white/5 border border-white/10 hover:bg-[#25D366] hover:text-white hover:border-[#25D366] flex items-center justify-center transition-colors text-gray-400"
-              >
-                <MessageCircle className="w-3.5 h-3.5" />
-              </a>
+            </div>
+
+            <div className="pt-2 flex items-center gap-2 text-xs text-gray-400">
+              <ShieldCheck className="w-4 h-4 text-[#fb8e00]" />
+              <span>Meta &amp; Google Certified Partner Agency</span>
             </div>
           </div>
 
-          {/* Column 2: Quick Links (Exact from PDF Page 8) */}
+          {/* Column 2: Navigation Links */}
           <div className="lg:col-span-2 space-y-3.5">
             <h4 className="text-xs font-bold uppercase tracking-wider text-white">
-              QUICK LINKS
+              NAVIGATION
             </h4>
-            <ul className="space-y-2 text-xs font-medium">
+            <ul className="space-y-2.5 text-xs font-medium">
               <li>
-                <a href="#hero" className="hover:text-white transition-colors">
+                <Link href="/" className="hover:text-[#fb8e00] transition-colors">
                   Home
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#about" className="hover:text-white transition-colors">
-                  About
-                </a>
+                <Link href="/#about" className="hover:text-[#fb8e00] transition-colors">
+                  About Us
+                </Link>
               </li>
               <li>
-                <a href="#services" className="hover:text-white transition-colors">
+                <Link href="/services" className="hover:text-[#fb8e00] transition-colors">
                   Services
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#case-studies" className="hover:text-white transition-colors">
+                <Link href="/case-studies" className="hover:text-[#fb8e00] transition-colors">
                   Case Studies
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#why-bhq" className="hover:text-white transition-colors">
-                  Why BHQ
-                </a>
+                <Link href="/#industries" className="hover:text-[#fb8e00] transition-colors">
+                  Industries
+                </Link>
               </li>
               <li>
-                <a href="#process" className="hover:text-white transition-colors">
-                  How We Work
-                </a>
-              </li>
-              <li>
-                <a href="#contact" className="hover:text-white transition-colors">
+                <Link href="/#contact" className="hover:text-[#fb8e00] transition-colors">
                   Contact
-                </a>
+                </Link>
               </li>
             </ul>
           </div>
 
-          {/* Column 3: Services (Exact from PDF Page 8) */}
+          {/* Column 3: 7 Core Services Links */}
           <div className="lg:col-span-3 space-y-3.5">
             <h4 className="text-xs font-bold uppercase tracking-wider text-white">
               SERVICES
             </h4>
             <ul className="space-y-2 text-xs font-medium">
               <li>
-                <a href="#services" className="hover:text-white transition-colors">
+                <Link href="/services/performance-marketing" className="hover:text-[#fb8e00] transition-colors">
                   Performance Marketing
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#services" className="hover:text-white transition-colors">
-                  Branding &amp; Strategy
-                </a>
+                <Link href="/services/social-media-management" className="hover:text-[#fb8e00] transition-colors">
+                  Social Media Management
+                </Link>
               </li>
               <li>
-                <a href="#services" className="hover:text-white transition-colors">
+                <Link href="/services/creative-production" className="hover:text-[#fb8e00] transition-colors">
                   Creative Production &amp; UGC
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#services" className="hover:text-white transition-colors">
+                <Link href="/services/graphic-design-and-branding" className="hover:text-[#fb8e00] transition-colors">
+                  Graphic Design &amp; Branding
+                </Link>
+              </li>
+              <li>
+                <Link href="/services/influencer-marketing" className="hover:text-[#fb8e00] transition-colors">
+                  Influencer Marketing
+                </Link>
+              </li>
+              <li>
+                <Link href="/services/shopify-and-website-development" className="hover:text-[#fb8e00] transition-colors">
                   Shopify &amp; Web Development
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#services" className="hover:text-white transition-colors">
-                  Social Media Marketing
-                </a>
-              </li>
-              <li>
-                <a href="#services" className="hover:text-white transition-colors">
-                  SEO &amp; Organic Growth
-                </a>
+                <Link href="/services/seo-and-digital-strategy" className="hover:text-[#fb8e00] transition-colors">
+                  SEO &amp; Digital Strategy
+                </Link>
               </li>
             </ul>
           </div>
 
-          {/* Column 4: Our Offices (Karachi Main Office, Lahore & Islamabad Coming Soon - Exact from PDF Page 16) */}
+          {/* Column 4: Our Offices & Contact */}
           <div className="lg:col-span-3 space-y-3.5">
             <h4 className="text-xs font-bold uppercase tracking-wider text-white">
               OUR OFFICES
             </h4>
             <ul className="space-y-3 text-xs">
               <li className="space-y-0.5">
-                <span className="font-semibold text-gray-200 block">Karachi (Main Office)</span>
+                <span className="font-semibold text-white block">Karachi (Main Branch)</span>
                 <span className="text-gray-400">Karachi, Pakistan</span>
               </li>
               <li className="space-y-0.5">
@@ -174,16 +171,22 @@ export default function Footer() {
               </li>
             </ul>
 
-            <div className="pt-2 text-xs space-y-1.5 text-gray-400">
+            <div className="pt-2 text-xs space-y-2 text-gray-400">
               <div className="flex items-center gap-2">
                 <Mail className="w-3.5 h-3.5 text-[#fb8e00]" />
-                <a href="mailto:hello@brandsheadquarter.com" className="hover:text-white">
+                <a href="mailto:hello@brandsheadquarter.com" className="hover:text-white transition-colors">
                   hello@brandsheadquarter.com
                 </a>
               </div>
               <div className="flex items-center gap-2">
+                <Mail className="w-3.5 h-3.5 text-[#fb8e00]" />
+                <a href="mailto:bdm@brandsheadquarter.com" className="hover:text-white transition-colors">
+                  bdm@brandsheadquarter.com
+                </a>
+              </div>
+              <div className="flex items-center gap-2">
                 <Phone className="w-3.5 h-3.5 text-[#fb8e00]" />
-                <a href="tel:+923394115515" className="hover:text-white">
+                <a href="tel:+923394115515" className="hover:text-white transition-colors">
                   +92 339 4115515
                 </a>
               </div>
@@ -191,19 +194,22 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Bottom Copyright */}
+        {/* Bottom Copyright & Legal Links */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-500 gap-4">
           <p>© {currentYear} Brands Headquarter. All Rights Reserved.</p>
           <div className="flex items-center gap-6">
-            <a href="#terms" className="hover:text-gray-400 transition-colors">
+            <Link href="/privacy-policy" className="hover:text-gray-300 transition-colors">
               Privacy Policy
-            </a>
-            <a href="#terms" className="hover:text-gray-400 transition-colors">
+            </Link>
+            <Link href="/terms-of-service" className="hover:text-gray-300 transition-colors">
               Terms of Service
-            </a>
-            <a href="#sitemap" className="hover:text-gray-400 transition-colors">
-              Sitemap
-            </a>
+            </Link>
+            <Link href="/services" className="hover:text-gray-300 transition-colors">
+              All Services
+            </Link>
+            <Link href="/case-studies" className="hover:text-gray-300 transition-colors">
+              Case Studies
+            </Link>
           </div>
         </div>
       </div>
