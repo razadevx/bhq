@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { motion } from "framer-motion";
 import { Star, ChevronLeft, ChevronRight, Quote, ArrowUpRight, CheckCircle2 } from "lucide-react";
 
 const STATS = [
@@ -61,16 +62,28 @@ export default function TestimonialsSection() {
   return (
     <section id="testimonials" className="py-24 bg-white relative overflow-hidden border-b border-gray-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Eyebrow Pill (Exact from PDF Page 6) */}
-        <div className="mb-4">
+        {/* Eyebrow Pill */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-70px" }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          className="mb-4"
+        >
           <span className="inline-block px-4 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider text-gray-600 bg-gray-100 border border-gray-200">
             CLIENT STORIES
           </span>
-        </div>
+        </motion.div>
 
         {/* Heading & Subtitle Grid */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
-          <div className="max-w-3xl">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-70px" }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: 0.08 }}
+            className="max-w-3xl"
+          >
             <h2 className="display-h2 text-gray-900">
               <span className="font-light text-gray-700">Don&apos;t Take </span>
               <span className="font-extrabold gradient-heading-accent">
@@ -80,9 +93,13 @@ export default function TestimonialsSection() {
             <p className="mt-4 text-lead text-gray-600">
               The best proof isn&apos;t what we say about ourselves — it&apos;s what our clients say after working with us.
             </p>
-          </div>
+          </motion.div>
 
-          <a
+          <motion.a
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-70px" }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1], delay: 0.15 }}
             href="https://maps.google.com"
             target="_blank"
             rel="noopener noreferrer"
@@ -90,15 +107,23 @@ export default function TestimonialsSection() {
           >
             <span>Verified 5.0 Star Google Reviews</span>
             <ArrowUpRight className="w-4 h-4" />
-          </a>
+          </motion.a>
         </div>
 
-        {/* 3 Top Stat Boxes */}
+        {/* 3 Top Stat Boxes with Staggered Scroll Entrance */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 mb-16">
           {STATS.map((stat, i) => (
-            <div
+            <motion.div
               key={i}
-              className="p-7 sm:p-8 rounded-3xl bg-white border border-gray-200/90 shadow-xs text-center hover:border-[#fb8e00]/40 hover:shadow-lg transition-all"
+              initial={{ opacity: 0, y: 35, scale: 0.98 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{
+                duration: 0.5,
+                delay: i * 0.1,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="p-7 sm:p-8 rounded-3xl bg-white border border-gray-200/90 shadow-xs text-center hover:border-[#fb8e00]/40 hover:shadow-xl transition-all"
             >
               <div className="text-3xl sm:text-4xl font-extrabold text-[#fb8e00] tracking-tight mb-1.5">
                 {stat.value}
@@ -106,50 +131,57 @@ export default function TestimonialsSection() {
               <div className="text-xs sm:text-sm font-medium text-gray-600">
                 {stat.label}
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
 
-        {/* Testimonials Carousel & Cards */}
+        {/* Testimonials Cards with Staggered Scroll Entrance */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {REVIEWS.slice(0, 3).map((rev, i) => (
-            <div
+            <motion.div
               key={i}
-              className="p-8 rounded-3xl bg-gray-50/70 border border-gray-200/80 hover:bg-white hover:border-[#fb8e00]/40 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
+              initial={{ opacity: 0, y: 40, scale: 0.98 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{
+                duration: 0.55,
+                delay: i * 0.1,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              whileHover={{ y: -6, transition: { duration: 0.25 } }}
+              className="p-8 rounded-3xl bg-gray-50/70 border border-gray-200/80 hover:bg-white hover:border-[#fb8e00]/50 hover:shadow-2xl hover:shadow-[#fb8e00]/10 transition-all duration-300 flex flex-col justify-between"
             >
               <div>
-                {/* Stars and Result Tag */}
-                <div className="flex items-center justify-between mb-5">
-                  <div className="flex gap-1 text-[#fb8e00]">
-                    {[...Array(5)].map((_, s) => (
-                      <Star key={s} className="w-4 h-4 fill-current" />
+                <div className="flex items-center justify-between mb-6">
+                  <div className="flex items-center gap-1 text-[#fb8e00]">
+                    {[...Array(5)].map((_, idx) => (
+                      <Star key={idx} className="w-4 h-4 fill-current" />
                     ))}
                   </div>
-                  <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-orange-50 text-[#fb8e00] border border-orange-100">
+                  <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-orange-50 text-[#fb8e00] border border-orange-100">
                     {rev.result}
                   </span>
                 </div>
 
-                <Quote className="w-8 h-8 text-gray-200 mb-3" />
-                <p className="text-xs sm:text-sm text-gray-700 leading-relaxed italic mb-6">
+                <p className="text-xs sm:text-sm text-gray-700 leading-relaxed font-normal mb-8 italic">
                   &ldquo;{rev.quote}&rdquo;
                 </p>
               </div>
 
-              <div className="pt-4 border-t border-gray-200/60 flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-[#fb8e00] to-[#ffa21a] text-white flex items-center justify-center font-bold text-xs shadow-xs">
-                  {rev.author.charAt(0)}
+              <div className="pt-5 border-t border-gray-200/60 flex items-center gap-3">
+                <div className="w-10 h-10 rounded-full bg-zinc-900 text-white font-bold text-xs flex items-center justify-center shrink-0">
+                  {rev.author.split(" ").map((n) => n[0]).join("")}
                 </div>
                 <div>
-                  <h4 className="text-sm sm:text-base font-bold text-gray-900 leading-tight">
+                  <h4 className="text-xs sm:text-sm font-bold text-gray-900 leading-tight">
                     {rev.author}
                   </h4>
-                  <p className="text-[11px] text-gray-500 font-medium">
-                    {rev.role} · <span className="text-gray-700 font-semibold">{rev.company}</span>
+                  <p className="text-[11px] text-gray-500">
+                    {rev.role} · <span className="text-gray-700 font-medium">{rev.company}</span>
                   </p>
                 </div>
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>

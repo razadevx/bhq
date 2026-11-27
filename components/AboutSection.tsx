@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import { motion } from "framer-motion";
 import {
   HeartHandshake,
   ShieldCheck,
@@ -122,15 +123,27 @@ export default function AboutSection({ onOpenContact }: AboutSectionProps) {
     <section id="about" className="py-20 bg-white relative overflow-hidden border-b border-gray-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Eyebrow: About BHQ */}
-        <div className="mb-4">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          className="mb-4"
+        >
           <span className="inline-block px-3.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider text-gray-600 bg-gray-100 border border-gray-200">
             About BHQ
           </span>
-        </div>
+        </motion.div>
 
         {/* H2 Heading & Narrative (Exact from Approved Content Page 2) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-14">
-          <div className="lg:col-span-6">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-6"
+          >
             <h2 className="display-h2 text-gray-900">
               <span className="font-light text-gray-700 block mb-1.5">More Than a</span>
               <span className="font-extrabold gradient-heading-accent">
@@ -145,9 +158,15 @@ export default function AboutSection({ onOpenContact }: AboutSectionProps) {
                 <span className="font-semibold text-gray-800">Our Mission:</span> To help Pakistani brands grow with honest, data-driven marketing and creative work that actually sells.
               </p>
             </div>
-          </div>
+          </motion.div>
 
-          <div className="lg:col-span-6 space-y-3.5 pt-1">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
+            className="lg:col-span-6 space-y-3.5 pt-1"
+          >
             <p className="text-lead text-gray-900 font-semibold leading-relaxed">
               Brands Headquarter (BHQ) is a full-service digital marketing and creative agency based in Karachi, Pakistan. We help businesses get noticed online, win new customers and grow their sales.
             </p>
@@ -166,17 +185,26 @@ export default function AboutSection({ onOpenContact }: AboutSectionProps) {
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </button>
             </div>
-          </div>
+          </motion.div>
         </div>
 
-        {/* 5 Core Values with Realistic Professional Business Icons */}
+        {/* 5 Core Values with Staggered Scroll Entrance */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-14">
-          {VALUES.map((val) => {
+          {VALUES.map((val, vIdx) => {
             const Icon = val.icon;
             return (
-              <div
+              <motion.div
                 key={val.title}
-                className={`relative p-5 sm:p-6 rounded-2xl bg-white border border-gray-200/90 shadow-xs ${val.borderColor} hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group cursor-default`}
+                initial={{ opacity: 0, y: 35, scale: 0.97 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, margin: "-50px" }}
+                transition={{
+                  duration: 0.5,
+                  delay: vIdx * 0.08,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                whileHover={{ y: -5, transition: { duration: 0.2 } }}
+                className={`relative p-5 sm:p-6 rounded-2xl bg-white border border-gray-200/90 shadow-xs ${val.borderColor} hover:shadow-xl hover:shadow-[#fb8e00]/10 transition-all duration-300 flex flex-col justify-between group cursor-default`}
               >
                 {/* Indicator dot */}
                 <span className="absolute top-3.5 right-3.5 w-1.5 h-1.5 rounded-full bg-gray-200 group-hover:bg-[#fb8e00] group-hover:scale-125 transition-all" />
@@ -199,13 +227,19 @@ export default function AboutSection({ onOpenContact }: AboutSectionProps) {
                   <span>Core Value</span>
                   <span>→</span>
                 </div>
-              </div>
+              </motion.div>
             );
           })}
         </div>
 
         {/* Animated Obsidian Dark Stats Banner - Moderate & Refined Aesthetic */}
-        <div className="rounded-3xl bg-[#010101] text-white p-6 sm:p-8 lg:p-9 border border-white/10 shadow-xl relative overflow-hidden group">
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-60px" }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          className="rounded-3xl bg-[#010101] text-white p-6 sm:p-8 lg:p-9 border border-white/10 shadow-xl relative overflow-hidden group"
+        >
           {/* Animated Ambient Light Orbs */}
           <div className="absolute -top-16 -right-16 w-60 h-60 bg-[#fb8e00]/15 rounded-full blur-[80px] animate-pulse pointer-events-none" />
           <div className="absolute -bottom-16 -left-16 w-60 h-60 bg-white/5 rounded-full blur-[80px] animate-pulse pointer-events-none" />
@@ -267,7 +301,7 @@ export default function AboutSection({ onOpenContact }: AboutSectionProps) {
               We run campaigns and build stores on <span className="text-white font-semibold">Meta</span>, <span className="text-white font-semibold">Google</span>, <span className="text-white font-semibold">TikTok</span>, and <span className="text-white font-semibold">Shopify</span>.
             </p>
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

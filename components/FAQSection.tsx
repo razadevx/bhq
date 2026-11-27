@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { motion } from "framer-motion";
 import { ChevronDown, HelpCircle, MessageCircle } from "lucide-react";
 
 interface FAQItem {
@@ -85,7 +86,13 @@ export default function FAQSection() {
       />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-70px" }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          className="text-center mb-16"
+        >
           {/* Eyebrow Pill */}
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-gray-200 bg-gray-50 mb-4">
             <HelpCircle className="w-3.5 h-3.5 text-[#fb8e00]" />
@@ -104,15 +111,23 @@ export default function FAQSection() {
           <p className="mt-4 text-lead text-gray-600">
             Clear, honest answers about how we partner with brands, manage budgets, and engineer revenue.
           </p>
-        </div>
+        </motion.div>
 
-        {/* FAQ Accordion List (Each question is an H3 per SEO checklist) */}
+        {/* FAQ Accordion List with Scroll Entrance */}
         <div className="space-y-4">
           {FAQS.map((faq, index) => {
             const isOpen = openIndex === index;
             return (
-              <div
+              <motion.div
                 key={index}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{
+                  duration: 0.4,
+                  delay: (index % 5) * 0.05,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
                 className="rounded-2xl border border-gray-200/90 bg-white transition-all duration-200 overflow-hidden shadow-xs hover:border-[#fb8e00]/40"
               >
                 <button
@@ -139,7 +154,7 @@ export default function FAQSection() {
                     <p>{faq.answer}</p>
                   </div>
                 )}
-              </div>
+              </motion.div>
             );
           })}
         </div>

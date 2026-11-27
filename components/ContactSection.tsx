@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { motion } from "framer-motion";
 import {
   Mail,
   Phone,
@@ -66,27 +67,45 @@ export default function ContactSection({ preselectedService }: ContactSectionPro
   return (
     <section id="contact" className="py-24 bg-white relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Eyebrow Pill */}
-        <div className="mb-4">
+        {/* Eyebrow Pill with Scroll Entrance */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-70px" }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          className="mb-4"
+        >
           <span className="inline-block px-4 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider text-gray-600 bg-gray-100 border border-gray-200">
             GET IN TOUCH
           </span>
-        </div>
+        </motion.div>
 
-        {/* Heading */}
-        <div className="mb-14">
+        {/* Heading with Scroll Entrance */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-70px" }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: 0.08 }}
+          className="mb-14"
+        >
           <h2 className="display-h2 text-gray-900">
             <span className="font-light text-gray-700 block mb-1.5">Let&apos;s Build</span>
             <span className="font-extrabold gradient-heading-accent">
               Something Great
             </span>
           </h2>
-        </div>
+        </motion.div>
 
         {/* 2-Column Grid: Left Contact Info, Right Intake Form */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Left Column: Direct Info (Matching Page 7 of PDF) */}
-          <div className="lg:col-span-5 space-y-8">
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-5 space-y-8"
+          >
             <div className="space-y-6">
               {/* Email */}
               <div className="flex items-start gap-4">
@@ -208,10 +227,16 @@ export default function ContactSection({ preselectedService }: ContactSectionPro
                 </a>
               </div>
             </div>
-          </div>
+          </motion.div>
 
           {/* Right Column: Lead Form (Matching Page 7 & 8 of PDF) */}
-          <div className="lg:col-span-7">
+          <motion.div
+            initial={{ opacity: 0, x: 30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
+            className="lg:col-span-7"
+          >
             <div className="p-8 sm:p-10 rounded-3xl bg-white border border-gray-200/90 shadow-xl">
               {submitted ? (
                 <div className="py-12 text-center space-y-4">
@@ -354,7 +379,7 @@ export default function ContactSection({ preselectedService }: ContactSectionPro
                 </form>
               )}
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

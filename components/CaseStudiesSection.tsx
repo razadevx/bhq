@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { motion } from "framer-motion";
 import { ArrowUpRight, ArrowRight, CheckCircle2, X } from "lucide-react";
 import { CASE_STUDIES_DATA, CaseStudyItem } from "@/lib/case-studies-data";
 
@@ -15,9 +16,14 @@ export default function CaseStudiesSection({ onOpenContact }: CaseStudiesProps) 
   return (
     <section id="case-studies" className="py-24 bg-white relative overflow-hidden border-b border-gray-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Section Header */}
+        {/* Section Header with Scroll Entrance */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
-          <div>
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-70px" }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          >
             <div className="mb-4">
               <span className="inline-block px-4 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider text-gray-600 bg-gray-100 border border-gray-200">
                 PROVEN RESULTS · 7 SUCCESS STORIES
@@ -32,83 +38,108 @@ export default function CaseStudiesSection({ onOpenContact }: CaseStudiesProps) 
             <p className="mt-3 text-lead text-gray-600 max-w-2xl">
               We don&apos;t share vanity metrics. Here is what happens when strategy, creative, and performance marketing execute together.
             </p>
-          </div>
+          </motion.div>
 
-          <div className="flex items-center gap-3">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-70px" }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1], delay: 0.15 }}
+            className="flex items-center gap-3"
+          >
             <Link
               href="/case-studies"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-[#010101] text-white hover:bg-zinc-800 shadow-xs hover:shadow-md transition-all duration-300"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-[#010101] text-white hover:bg-zinc-800 shadow-xs hover:shadow-md transition-all duration-300 hover:scale-[1.02] active:scale-[0.98]"
             >
               <span>All 7 Case Studies</span>
               <ArrowRight className="w-3.5 h-3.5 text-[#fb8e00]" />
             </Link>
-          </div>
+          </motion.div>
         </div>
 
-        {/* Case Studies Grid (Show all 7 case studies cleanly) */}
+        {/* Case Studies Grid (Show all 7 case studies with Staggered Scroll Animations) */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-          {CASE_STUDIES_DATA.map((study) => (
-            <div
-              key={study.id}
-              className="group rounded-3xl bg-white border border-gray-200/90 hover:border-[#fb8e00]/60 p-7 flex flex-col justify-between hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 relative overflow-hidden"
-            >
-              <div>
-                {/* Result Highlight First */}
-                <div className="mb-4">
-                  <span className="text-3xl sm:text-4xl font-extrabold text-[#fb8e00] tracking-tight block">
-                    {study.highlightMetric}
-                  </span>
-                  <span className="text-[11px] font-bold text-gray-500 uppercase tracking-wider block mt-0.5">
-                    {study.metricLabel}
-                  </span>
+          {CASE_STUDIES_DATA.map((study, index) => {
+            const staggerDelay = (index % 4) * 0.08;
+
+            return (
+              <motion.div
+                key={study.id}
+                initial={{ opacity: 0, y: 40, scale: 0.98 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, margin: "-50px" }}
+                transition={{
+                  duration: 0.55,
+                  delay: staggerDelay,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                whileHover={{ y: -6, transition: { duration: 0.25 } }}
+                className="group rounded-3xl bg-white border border-gray-200/90 hover:border-[#fb8e00]/60 p-7 flex flex-col justify-between hover:shadow-2xl hover:shadow-[#fb8e00]/10 transition-all duration-300 relative overflow-hidden"
+              >
+                <div>
+                  {/* Result Highlight First */}
+                  <div className="mb-4">
+                    <span className="text-3xl sm:text-4xl font-extrabold text-[#fb8e00] tracking-tight block">
+                      {study.highlightMetric}
+                    </span>
+                    <span className="text-[11px] font-bold text-gray-500 uppercase tracking-wider block mt-0.5">
+                      {study.metricLabel}
+                    </span>
+                  </div>
+
+                  <div className="mb-4">
+                    <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-gray-100 text-gray-700 group-hover:bg-orange-50 group-hover:text-[#fb8e00] transition-colors">
+                      {study.industry}
+                    </span>
+                  </div>
+
+                  {/* Brand Name as H3 */}
+                  <Link href={`/case-studies/${study.slug}`} className="block">
+                    <h3 className="text-xl sm:text-2xl font-bold text-gray-900 group-hover:text-[#fb8e00] transition-colors mb-2">
+                      {study.brand}
+                    </h3>
+                  </Link>
+
+                  <p className="text-xs font-semibold text-gray-500 mb-3">
+                    What we did: <span className="text-gray-800">{study.service}</span>
+                  </p>
+
+                  <p className="text-xs text-gray-600 line-clamp-3 leading-relaxed font-normal mb-6">
+                    {study.aboutBrand}
+                  </p>
                 </div>
 
-                <div className="mb-4">
-                  <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-gray-100 text-gray-700">
-                    {study.industry}
-                  </span>
+                {/* Card Footer with Quick Modal or Full Page navigation */}
+                <div className="pt-5 mt-4 border-t border-gray-100 flex items-center justify-between text-xs font-bold text-[#fb8e00]">
+                  <Link
+                    href={`/case-studies/${study.slug}`}
+                    className="hover:underline flex items-center gap-1 group/link"
+                  >
+                    <span>Read Full Case Study</span>
+                    <ArrowRight className="w-3.5 h-3.5 group-hover/link:translate-x-1 transition-transform" />
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedCase(study)}
+                    className="w-7 h-7 rounded-full bg-orange-50 group-hover:bg-[#fb8e00] group-hover:text-white flex items-center justify-center transition-colors"
+                    aria-label={`Preview ${study.brand} case study`}
+                  >
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </button>
                 </div>
-
-                {/* Brand Name as H3 */}
-                <Link href={`/case-studies/${study.slug}`} className="block">
-                  <h3 className="text-xl sm:text-2xl font-bold text-gray-900 group-hover:text-[#fb8e00] transition-colors mb-2">
-                    {study.brand}
-                  </h3>
-                </Link>
-
-                <p className="text-xs font-semibold text-gray-500 mb-3">
-                  What we did: <span className="text-gray-800">{study.service}</span>
-                </p>
-
-                <p className="text-xs text-gray-600 line-clamp-3 leading-relaxed font-normal mb-6">
-                  {study.aboutBrand}
-                </p>
-              </div>
-
-              {/* Card Footer with Quick Modal or Full Page navigation */}
-              <div className="pt-5 mt-4 border-t border-gray-100 flex items-center justify-between text-xs font-bold text-[#fb8e00]">
-                <Link
-                  href={`/case-studies/${study.slug}`}
-                  className="hover:underline flex items-center gap-1"
-                >
-                  <span>Read Full Case Study</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
-                <button
-                  type="button"
-                  onClick={() => setSelectedCase(study)}
-                  className="w-7 h-7 rounded-full bg-orange-50 group-hover:bg-[#fb8e00] group-hover:text-white flex items-center justify-center transition-colors"
-                  aria-label={`Preview ${study.brand} case study`}
-                >
-                  <ArrowUpRight className="w-3.5 h-3.5" />
-                </button>
-              </div>
-            </div>
-          ))}
+              </motion.div>
+            );
+          })}
         </div>
 
-        {/* Bottom CTA Row */}
-        <div className="mt-14 p-6 sm:p-8 rounded-3xl bg-zinc-900 text-white flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+        {/* Bottom CTA Row with Scroll Entrance */}
+        <motion.div
+          initial={{ opacity: 0, y: 35 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-60px" }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: 0.15 }}
+          className="mt-14 p-6 sm:p-8 rounded-3xl bg-zinc-900 text-white flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left"
+        >
           <div>
             <h4 className="text-lg sm:text-xl font-bold text-white">
               Want results like these for your brand?
@@ -131,7 +162,7 @@ export default function CaseStudiesSection({ onOpenContact }: CaseStudiesProps) 
               <span>Book Strategy Call →</span>
             </button>
           </div>
-        </div>
+        </motion.div>
       </div>
 
       {/* Case Study Quick Preview Modal */}

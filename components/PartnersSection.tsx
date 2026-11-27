@@ -1,5 +1,6 @@
 "use client";
 
+import { motion } from "framer-motion";
 import { Award, ArrowUpRight, ArrowRight, ShieldCheck, Star } from "lucide-react";
 
 interface PartnersSectionProps {
@@ -10,27 +11,46 @@ export default function PartnersSection({ onOpenContact }: PartnersSectionProps)
   return (
     <section id="partners" className="py-24 bg-white relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Eyebrow Pill */}
-        <div className="mb-4">
+        {/* Eyebrow Pill with Scroll Entrance */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-70px" }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          className="mb-4"
+        >
           <span className="inline-block px-4 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider text-gray-600 bg-gray-100 border border-gray-200">
             CERTIFICATIONS
           </span>
-        </div>
+        </motion.div>
 
-        {/* Heading */}
-        <div className="max-w-3xl mb-14">
+        {/* Heading with Scroll Entrance */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-70px" }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: 0.08 }}
+          className="max-w-3xl mb-14"
+        >
           <h2 className="display-h2 text-gray-900">
             <span className="font-light text-gray-700 block mb-1.5">Certified</span>
             <span className="font-extrabold gradient-heading-accent">
               Partners
             </span>
           </h2>
-        </div>
+        </motion.div>
 
-        {/* Side-by-side Dual Certified Partner Cards (Matching Page 3 & 4 of PDF) */}
+        {/* Side-by-side Dual Certified Partner Cards with Staggered Scroll Entrance */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           {/* Card 1: Google Premier Partner 2026 */}
-          <div className="p-8 sm:p-10 rounded-[2.5rem] bg-white border border-gray-200/90 shadow-xs hover:shadow-xl hover:border-blue-400/40 transition-all duration-300 flex flex-col justify-between group">
+          <motion.div
+            initial={{ opacity: 0, y: 40, scale: 0.98 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: true, margin: "-50px" }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            whileHover={{ y: -6, transition: { duration: 0.25 } }}
+            className="p-8 sm:p-10 rounded-[2.5rem] bg-white border border-gray-200/90 shadow-xs hover:shadow-2xl hover:border-blue-400/40 transition-all duration-300 flex flex-col justify-between group"
+          >
             <div>
               {/* Partner Brand Header */}
               <div className="flex items-center justify-between mb-8">
@@ -50,7 +70,7 @@ export default function PartnersSection({ onOpenContact }: PartnersSectionProps)
                 </div>
               </div>
 
-              <h3 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-3">
+              <h3 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-3 group-hover:text-blue-600 transition-colors">
                 Google Premier Partner 2026
               </h3>
 
@@ -63,7 +83,7 @@ export default function PartnersSection({ onOpenContact }: PartnersSectionProps)
                 {["Google Ads", "Analytics", "Search", "Display", "Performance Max"].map((tag) => (
                   <span
                     key={tag}
-                    className="px-3 py-1 rounded-full text-xs font-semibold bg-gray-100 text-gray-700"
+                    className="px-3 py-1 rounded-full text-xs font-semibold bg-gray-100 text-gray-700 group-hover:bg-blue-50 group-hover:text-blue-700 transition-colors"
                   >
                     {tag}
                   </span>
@@ -80,10 +100,17 @@ export default function PartnersSection({ onOpenContact }: PartnersSectionProps)
                 <ArrowUpRight className="w-4 h-4" />
               </button>
             </div>
-          </div>
+          </motion.div>
 
           {/* Card 2: Shopify Select Partner */}
-          <div className="p-8 sm:p-10 rounded-[2.5rem] bg-white border border-gray-200/90 shadow-xs hover:shadow-xl hover:border-emerald-400/40 transition-all duration-300 flex flex-col justify-between group">
+          <motion.div
+            initial={{ opacity: 0, y: 40, scale: 0.98 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: true, margin: "-50px" }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1], delay: 0.15 }}
+            whileHover={{ y: -6, transition: { duration: 0.25 } }}
+            className="p-8 sm:p-10 rounded-[2.5rem] bg-white border border-gray-200/90 shadow-xs hover:shadow-2xl hover:border-emerald-400/40 transition-all duration-300 flex flex-col justify-between group"
+          >
             <div>
               {/* Partner Brand Header */}
               <div className="flex items-center justify-between mb-8">
@@ -101,7 +128,7 @@ export default function PartnersSection({ onOpenContact }: PartnersSectionProps)
                 </div>
               </div>
 
-              <h3 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-3">
+              <h3 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-3 group-hover:text-emerald-600 transition-colors">
                 Shopify Select Partner
               </h3>
 
@@ -114,7 +141,7 @@ export default function PartnersSection({ onOpenContact }: PartnersSectionProps)
                 {["Store Setup", "Custom Themes", "App Integration", "CRO Optimization"].map((tag) => (
                   <span
                     key={tag}
-                    className="px-3 py-1 rounded-full text-xs font-semibold bg-gray-100 text-gray-700"
+                    className="px-3 py-1 rounded-full text-xs font-semibold bg-gray-100 text-gray-700 group-hover:bg-emerald-50 group-hover:text-emerald-700 transition-colors"
                   >
                     {tag}
                   </span>
@@ -131,7 +158,7 @@ export default function PartnersSection({ onOpenContact }: PartnersSectionProps)
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

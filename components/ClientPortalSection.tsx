@@ -1,5 +1,6 @@
 "use client";
 
+import { motion } from "framer-motion";
 import { ArrowRight, CheckCircle2, Clock, MessageSquare } from "lucide-react";
 
 interface ClientPortalSectionProps {
@@ -15,30 +16,55 @@ export default function ClientPortalSection({ onOpenContact }: ClientPortalSecti
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-        {/* Eyebrow Pill */}
-        <div className="mb-4">
+        {/* Eyebrow Pill with Scroll Entrance */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-70px" }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          className="mb-4"
+        >
           <span className="inline-block px-4 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider text-gray-600 bg-gray-100 border border-gray-200">
             OUR DIFFERENCE
           </span>
-        </div>
+        </motion.div>
 
-        {/* Heading */}
-        <h2 className="display-h2 text-gray-900 mb-4">
+        {/* Heading with Scroll Entrance */}
+        <motion.h2
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-70px" }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: 0.08 }}
+          className="display-h2 text-gray-900 mb-4"
+        >
           <span className="font-light text-gray-700 block mb-1.5">Your Work.</span>
           <span className="font-extrabold gradient-heading-accent">
             Your Control.
           </span>
-        </h2>
+        </motion.h2>
 
-        {/* Subtitle */}
-        <p className="text-lead text-gray-600 max-w-xl mx-auto mb-12">
+        {/* Subtitle with Scroll Entrance */}
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-70px" }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: 0.16 }}
+          className="text-lead text-gray-600 max-w-xl mx-auto mb-12"
+        >
           We don&apos;t just work for you — we work <strong className="text-gray-900 font-semibold">with you</strong>.
           <br />
           Everything. Transparent. In your hands.
-        </p>
+        </motion.p>
 
-        {/* Phone Mockup (Matching Page 3 of reference PDF) */}
-        <div className="relative mx-auto max-w-[340px] sm:max-w-[360px] rounded-[3rem] bg-gray-900 p-3 shadow-2xl border-4 border-gray-800">
+        {/* Phone Mockup with Smooth Float Entrance */}
+        <motion.div
+          initial={{ opacity: 0, y: 45, scale: 0.96 }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+          viewport={{ once: true, margin: "-50px" }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
+          whileHover={{ y: -6, transition: { duration: 0.25 } }}
+          className="relative mx-auto max-w-[340px] sm:max-w-[360px] rounded-[3rem] bg-gray-900 p-3 shadow-2xl border-4 border-gray-800"
+        >
           {/* Dynamic Island / Notch */}
           <div className="absolute top-5 left-1/2 -translate-x-1/2 w-28 h-5 bg-black rounded-full z-30" />
 
@@ -119,22 +145,34 @@ export default function ClientPortalSection({ onOpenContact }: ClientPortalSecti
               </div>
             </div>
           </div>
-        </div>
+        </motion.div>
 
-        {/* Bottom Text & CTA */}
-        <p className="mt-8 text-xs sm:text-sm text-gray-500 font-medium">
+        {/* Bottom Text & CTA with Scroll Entrance */}
+        <motion.p
+          initial={{ opacity: 0, y: 15 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-50px" }}
+          transition={{ duration: 0.5, delay: 0.3 }}
+          className="mt-8 text-xs sm:text-sm text-gray-500 font-medium"
+        >
           Track tasks, chat with your team, approve deliverables — all from one place.
-        </p>
+        </motion.p>
 
-        <div className="mt-5">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-50px" }}
+          transition={{ duration: 0.5, delay: 0.35 }}
+          className="mt-5"
+        >
           <button
             onClick={onOpenContact}
-            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-xs sm:text-sm font-bold bg-[#010101] text-white hover:bg-[#fb8e00] transition-all duration-300 shadow-lg hover:shadow-[#fb8e00]/25"
+            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-xs sm:text-sm font-bold bg-[#010101] text-white hover:bg-[#fb8e00] transition-all duration-300 shadow-lg hover:shadow-[#fb8e00]/25 hover:scale-105 active:scale-95"
           >
             <span>Experience It Live</span>
             <ArrowRight className="w-4 h-4" />
           </button>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

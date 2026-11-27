@@ -1,5 +1,6 @@
 "use client";
 
+import { motion } from "framer-motion";
 import {
   ShoppingBag,
   Shirt,
@@ -87,15 +88,27 @@ export default function IndustriesSection({ onOpenContact }: IndustriesSectionPr
   return (
     <section id="industries" className="py-24 bg-white relative overflow-hidden border-b border-gray-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Eyebrow Pill */}
-        <div className="mb-4">
+        {/* Eyebrow Pill with Scroll Entrance */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-70px" }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          className="mb-4"
+        >
           <span className="inline-block px-4 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider text-gray-600 bg-gray-100 border border-gray-200">
             INDUSTRIES WE KNOW
           </span>
-        </div>
+        </motion.div>
 
-        {/* H2 Heading & Subtitle */}
-        <div className="max-w-3xl mb-14">
+        {/* H2 Heading & Subtitle with Scroll Entrance */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-70px" }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: 0.08 }}
+          className="max-w-3xl mb-14"
+        >
           <h2 className="display-h2 text-gray-900">
             <span className="font-light text-gray-700 block mb-1.5">Marketing That Speaks Your</span>
             <span className="font-extrabold gradient-heading-accent">
@@ -105,17 +118,28 @@ export default function IndustriesSection({ onOpenContact }: IndustriesSectionPr
           <p className="mt-4 text-lead text-gray-600">
             A skincare buyer and a property buyer don&apos;t scroll, think or buy the same way. We build strategy around how your customers actually decide.
           </p>
-        </div>
+        </motion.div>
 
-        {/* 8 Industry Cards (4x2 on desktop, 2x4 on mobile) */}
+        {/* 8 Industry Cards with Staggered Scroll Animations */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
           {INDUSTRIES.map((ind, index) => {
             const Icon = ind.icon;
+            const staggerDelay = (index % 4) * 0.08;
+
             return (
-              <div
+              <motion.div
                 key={index}
+                initial={{ opacity: 0, y: 40, scale: 0.98 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, margin: "-50px" }}
+                transition={{
+                  duration: 0.55,
+                  delay: staggerDelay,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                whileHover={{ y: -6, transition: { duration: 0.25 } }}
                 onClick={() => onOpenContact && onOpenContact(ind.name)}
-                className="group relative p-6 sm:p-7 rounded-3xl bg-white border border-gray-200/90 shadow-xs hover:border-[#fb8e00]/40 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between cursor-pointer"
+                className="group relative p-6 sm:p-7 rounded-3xl bg-white border border-gray-200/90 shadow-xs hover:border-[#fb8e00]/50 hover:shadow-2xl hover:shadow-[#fb8e00]/10 transition-all duration-300 flex flex-col justify-between cursor-pointer"
               >
                 <div>
                   <div className="flex items-center justify-between mb-5">
@@ -124,7 +148,7 @@ export default function IndustriesSection({ onOpenContact }: IndustriesSectionPr
                     >
                       <Icon className="w-5 h-5" />
                     </div>
-                    <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-gray-50 text-gray-600 border border-gray-100">
+                    <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-gray-50 text-gray-600 border border-gray-100 group-hover:border-orange-200 group-hover:text-[#fb8e00] transition-colors">
                       {ind.badge}
                     </span>
                   </div>
@@ -142,7 +166,7 @@ export default function IndustriesSection({ onOpenContact }: IndustriesSectionPr
                   <span>Explore playbooks</span>
                   <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                 </div>
-              </div>
+              </motion.div>
             );
           })}
         </div>

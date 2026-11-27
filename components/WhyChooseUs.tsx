@@ -1,5 +1,6 @@
 "use client";
 
+import { motion } from "framer-motion";
 import {
   Compass,
   Palette,
@@ -64,15 +65,27 @@ export default function WhyChooseUs() {
   return (
     <section id="why-bhq" className="py-24 bg-white relative overflow-hidden border-b border-gray-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Eyebrow Pill */}
-        <div className="mb-4">
+        {/* Eyebrow Pill with Scroll Entrance */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-70px" }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          className="mb-4"
+        >
           <span className="inline-block px-4 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider text-gray-600 bg-gray-100 border border-gray-200">
             THE BRANDS HEADQUARTER DIFFERENCE
           </span>
-        </div>
+        </motion.div>
 
-        {/* Heading & Subtitle */}
-        <div className="max-w-3xl mb-14">
+        {/* Heading & Subtitle with Scroll Entrance */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-70px" }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: 0.08 }}
+          className="max-w-3xl mb-14"
+        >
           <h2 className="display-h2 text-gray-900">
             <span className="font-light text-gray-700 block mb-1.5">We Don&apos;t Run Campaigns.</span>
             <span className="font-extrabold gradient-heading-accent">
@@ -82,16 +95,27 @@ export default function WhyChooseUs() {
           <p className="mt-4 text-lead text-gray-600">
             Anyone can boost a post. Building something that grows month after month takes a system — here&apos;s ours.
           </p>
-        </div>
+        </motion.div>
 
-        {/* 6 Bento Grid Cards (Each Title is an H3 per SEO checklist) */}
+        {/* 6 Bento Grid Cards with Staggered Scroll Animations */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
           {SYSTEMS.map((item, index) => {
             const Icon = item.icon;
+            const staggerDelay = (index % 3) * 0.1;
+
             return (
-              <div
+              <motion.div
                 key={index}
-                className="relative p-8 rounded-3xl bg-white border border-gray-200/90 shadow-xs hover:border-[#fb8e00]/40 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group flex flex-col justify-between"
+                initial={{ opacity: 0, y: 40, scale: 0.98 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, margin: "-50px" }}
+                transition={{
+                  duration: 0.55,
+                  delay: staggerDelay,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                whileHover={{ y: -6, transition: { duration: 0.25 } }}
+                className="relative p-8 rounded-3xl bg-white border border-gray-200/90 shadow-xs hover:border-[#fb8e00]/50 hover:shadow-2xl hover:shadow-[#fb8e00]/10 transition-all duration-300 group flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-6">
@@ -100,7 +124,7 @@ export default function WhyChooseUs() {
                     >
                       <Icon className="w-5 h-5" />
                     </div>
-                    <span className="text-xs font-black text-gray-300 tracking-wider">
+                    <span className="text-xs font-black text-gray-300 group-hover:text-[#fb8e00] tracking-wider transition-colors">
                       {item.num}
                     </span>
                   </div>
@@ -115,9 +139,9 @@ export default function WhyChooseUs() {
 
                 <div className="pt-4 mt-6 border-t border-gray-100 flex items-center gap-1.5 text-[11px] font-bold text-gray-400 group-hover:text-[#fb8e00] transition-colors">
                   <span>Growth Principle {item.num}</span>
-                  <span>→</span>
+                  <span className="group-hover:translate-x-1 transition-transform">→</span>
                 </div>
-              </div>
+              </motion.div>
             );
           })}
         </div>
