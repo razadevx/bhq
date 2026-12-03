@@ -255,3 +255,66 @@ html.lenis, html.lenis body {
   animation: float-ambient-2 24s ease-in-out infinite;
   backface-visibility: hidden;
 }
+
+/* Smooth GPU-Accelerated Client Logo Marquee Tracks */
+@keyframes logo-marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes logo-marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-logo-marquee-left {
+  display: flex;
+  width: max-content;
+  animation: logo-marquee-left 36s linear infinite;
+  will-change: transform;
+}
+
+.animate-logo-marquee-right {
+  display: flex;
+  width: max-content;
+  animation: logo-marquee-right 42s linear infinite;
+  will-change: transform;
+}
+
+.marquee-wrapper:hover .animate-logo-marquee-left,
+.marquee-wrapper:hover .animate-logo-marquee-right {
+  animation-play-state: paused;
+}
+
+/* Soft horizontal fade masks for kinetic logo ribbons */
+.marquee-fade-mask {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 8%,
+    black 92%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 8%,
+    black 92%,
+    transparent 100%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-logo-marquee-left,
+  .animate-logo-marquee-right {
+    animation: none;
+  }
+}

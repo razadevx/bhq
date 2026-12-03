@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import Image from "next/image";
 import Link from "next/link";
 import { Metadata } from "next";
 import { ArrowLeft, ArrowRight, CheckCircle2, Quote, Trophy, Layers, PhoneCall } from "lucide-react";
@@ -6,6 +7,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import { CASE_STUDIES_DATA, CaseStudyItem } from "@/lib/case-studies-data";
+import { CLIENT_LOGOS, getLogoSurfaceClasses } from "@/lib/client-logos-data";
 
 interface CaseStudyPageProps {
   params: {
@@ -38,6 +40,7 @@ export default function SingleCaseStudyPage({ params }: CaseStudyPageProps) {
   const study = CASE_STUDIES_DATA.find((c) => c.slug === params.slug);
   if (!study) notFound();
 
+  const brandLogo = CLIENT_LOGOS.find((c) => c.caseStudySlug === study.slug);
   const currentIndex = CASE_STUDIES_DATA.findIndex((c) => c.slug === params.slug);
   const nextStudy = CASE_STUDIES_DATA[(currentIndex + 1) % CASE_STUDIES_DATA.length];
 
@@ -60,14 +63,33 @@ export default function SingleCaseStudyPage({ params }: CaseStudyPageProps) {
             </Link>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5 mb-4">
-            <span className="px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-[#fb8e00] bg-white/[0.05] border border-white/10">
-              {study.brand}
-            </span>
-            <span className="text-gray-400 text-xs">•</span>
-            <span className="text-gray-300 text-xs font-medium">
-              {study.industry}
-            </span>
+          <div className="flex flex-wrap items-center gap-3.5 mb-5">
+            {brandLogo && (
+              <div
+                className={`relative h-12 w-32 rounded-xl border overflow-hidden flex items-center justify-center p-2 shadow-md ${getLogoSurfaceClasses(
+                  brandLogo.surface
+                )}`}
+              >
+                <div className="relative w-full h-full">
+                  <Image
+                    src={brandLogo.logo}
+                    alt={`${study.brand} logo`}
+                    fill
+                    sizes="128px"
+                    className="object-contain"
+                  />
+                </div>
+              </div>
+            )}
+            <div className="flex flex-wrap items-center gap-2.5">
+              <span className="px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-[#fb8e00] bg-white/[0.05] border border-white/10">
+                {study.brand}
+              </span>
+              <span className="text-gray-400 text-xs">•</span>
+              <span className="text-gray-300 text-xs font-medium">
+                {study.industry}
+              </span>
+            </div>
           </div>
 
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.1] mb-6">

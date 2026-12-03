@@ -46,8 +46,8 @@ export default function Home() {
       {/* 2. Hero Section (High-Performance GPU Animated Paper Background + Uniform 3-Line H1) */}
       <Hero onOpenContact={handleOpenContact} />
 
-      {/* 3. Trusted By (Hidden for now) */}
-      {/* <FlagshipPartnersSection /> */}
+      {/* 3. Trusted By — Official Client Logos Marquee & Filterable Brand Wall */}
+      <FlagshipPartnersSection onOpenContact={handleOpenContact} />
 
       {/* 4. About Us (Not Another Marketing Agency. Your Growth Team.) */}
       <AboutSection onOpenContact={() => handleOpenContact("General Strategy")} />

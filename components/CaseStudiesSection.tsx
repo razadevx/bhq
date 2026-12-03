@@ -1,10 +1,12 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowUpRight, ArrowRight, CheckCircle2, X } from "lucide-react";
 import { CASE_STUDIES_DATA, CaseStudyItem } from "@/lib/case-studies-data";
+import { CLIENT_LOGOS, getLogoSurfaceClasses } from "@/lib/client-logos-data";
 
 interface CaseStudiesProps {
   onOpenContact: (brandCase?: string) => void;
@@ -61,6 +63,7 @@ export default function CaseStudiesSection({ onOpenContact }: CaseStudiesProps) 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
           {CASE_STUDIES_DATA.map((study, index) => {
             const staggerDelay = (index % 4) * 0.08;
+            const brandLogo = CLIENT_LOGOS.find((c) => c.caseStudySlug === study.slug);
 
             return (
               <motion.div
@@ -77,6 +80,30 @@ export default function CaseStudiesSection({ onOpenContact }: CaseStudiesProps) 
                 className="group rounded-3xl bg-white border border-gray-200/90 hover:border-[#fb8e00]/60 p-7 flex flex-col justify-between hover:shadow-2xl hover:shadow-[#fb8e00]/10 transition-all duration-300 relative overflow-hidden"
               >
                 <div>
+                  {/* Brand Logo Header + Result Highlight */}
+                  {brandLogo && (
+                    <div className="mb-5 flex items-center justify-between gap-2">
+                      <div
+                        className={`relative h-11 w-28 rounded-xl border overflow-hidden flex items-center justify-center p-1.5 shadow-2xs ${getLogoSurfaceClasses(
+                          brandLogo.surface
+                        )}`}
+                      >
+                        <div className="relative w-full h-full">
+                          <Image
+                            src={brandLogo.logo}
+                            alt={`${study.brand} logo`}
+                            fill
+                            sizes="112px"
+                            className="object-contain"
+                          />
+                        </div>
+                      </div>
+                      <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-gray-100 text-gray-700 group-hover:bg-orange-50 group-hover:text-[#fb8e00] transition-colors truncate max-w-[130px]">
+                        {study.industry}
+                      </span>
+                    </div>
+                  )}
+
                   {/* Result Highlight First */}
                   <div className="mb-4">
                     <span className="text-3xl sm:text-4xl font-extrabold text-[#fb8e00] tracking-tight block">
@@ -87,11 +114,13 @@ export default function CaseStudiesSection({ onOpenContact }: CaseStudiesProps) 
                     </span>
                   </div>
 
-                  <div className="mb-4">
-                    <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-gray-100 text-gray-700 group-hover:bg-orange-50 group-hover:text-[#fb8e00] transition-colors">
-                      {study.industry}
-                    </span>
-                  </div>
+                  {!brandLogo && (
+                    <div className="mb-4">
+                      <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-gray-100 text-gray-700 group-hover:bg-orange-50 group-hover:text-[#fb8e00] transition-colors">
+                        {study.industry}
+                      </span>
+                    </div>
+                  )}
 
                   {/* Brand Name as H3 */}
                   <Link href={`/case-studies/${study.slug}`} className="block">

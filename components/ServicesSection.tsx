@@ -12,8 +12,6 @@ import {
   Search,
   ArrowUpRight,
   ArrowRight,
-  Sparkles,
-  Zap,
 } from "lucide-react";
 import { SERVICES_DATA } from "@/lib/services-data";
 

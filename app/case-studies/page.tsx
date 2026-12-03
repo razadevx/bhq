@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Metadata } from "next";
 import { ArrowRight, Trophy, PhoneCall } from "lucide-react";
@@ -5,6 +6,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import { CASE_STUDIES_DATA } from "@/lib/case-studies-data";
+import { CLIENT_LOGOS, getLogoSurfaceClasses } from "@/lib/client-logos-data";
 
 export const metadata: Metadata = {
   title: "Client Case Studies & Results | Brands Headquarter (BHQ)",
@@ -65,18 +67,38 @@ export default function CaseStudiesPage() {
       <section className="py-20 bg-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {CASE_STUDIES_DATA.map((study) => (
+            {CASE_STUDIES_DATA.map((study) => {
+              const brandLogo = CLIENT_LOGOS.find((c) => c.caseStudySlug === study.slug);
+              return (
               <div
                 key={study.slug}
                 className="p-8 sm:p-9 rounded-3xl bg-gray-50/70 border border-gray-200/90 hover:border-[#fb8e00]/50 hover:bg-white hover:shadow-xl transition-all duration-300 flex flex-col justify-between group"
               >
                 <div>
-                  <div className="flex items-center justify-between mb-4">
+                  <div className="flex items-center justify-between gap-3 mb-5">
+                    {brandLogo ? (
+                      <div
+                        className={`relative h-12 w-32 rounded-xl border overflow-hidden flex items-center justify-center p-2 shadow-2xs ${getLogoSurfaceClasses(
+                          brandLogo.surface
+                        )}`}
+                      >
+                        <div className="relative w-full h-full">
+                          <Image
+                            src={brandLogo.logo}
+                            alt={`${study.brand} logo`}
+                            fill
+                            sizes="128px"
+                            className="object-contain"
+                          />
+                        </div>
+                      </div>
+                    ) : (
+                      <span className="text-xs text-gray-500 font-medium">
+                        {study.brand}
+                      </span>
+                    )}
                     <span className="text-xs font-bold text-[#fb8e00] tracking-wide uppercase">
                       {study.industry}
-                    </span>
-                    <span className="text-xs text-gray-500 font-medium">
-                      {study.brand}
                     </span>
                   </div>
 
@@ -128,7 +150,8 @@ export default function CaseStudiesPage() {
                   </a>
                 </div>
               </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
