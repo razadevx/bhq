@@ -86,7 +86,7 @@ const INDUSTRIES = [
 
 export default function IndustriesSection({ onOpenContact }: IndustriesSectionProps) {
   return (
-    <section id="industries" className="py-24 bg-white relative overflow-hidden border-b border-gray-100">
+    <section id="industries" className="py-24 bg-zinc-50/80 relative overflow-hidden border-b border-gray-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Eyebrow Pill with Scroll Entrance */}
         <motion.div

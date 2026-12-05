@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowRight, CheckCircle2, Quote, Trophy, Layers, PhoneCall }
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
+import MotionReveal from "@/components/MotionReveal";
 import { CASE_STUDIES_DATA, CaseStudyItem } from "@/lib/case-studies-data";
 import { CLIENT_LOGOS, getLogoSurfaceClasses } from "@/lib/client-logos-data";
 
@@ -236,17 +237,22 @@ export default function SingleCaseStudyPage({ params }: CaseStudyPageProps) {
           </div>
 
           {/* Final Results */}
-          <div className="p-8 sm:p-10 rounded-3xl bg-zinc-950 text-white">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#fb8e00] mb-2 block">
-              FINAL OUTCOME
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-black mb-4">
-              The Results
-            </h2>
-            <p className="text-base sm:text-lg text-gray-300 leading-relaxed font-normal">
-              {study.results}
-            </p>
-          </div>
+          <MotionReveal>
+            <div className="p-8 sm:p-10 rounded-3xl bg-[#070709] text-white border border-white/10 relative overflow-hidden">
+              <div className="absolute -right-16 -top-16 w-56 h-56 bg-[#fb8e00]/15 rounded-full blur-3xl pointer-events-none" />
+              <div className="relative z-10">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#fb8e00] mb-2 block">
+                  FINAL OUTCOME
+                </span>
+                <h2 className="text-2xl sm:text-3xl font-black mb-4">
+                  The Results
+                </h2>
+                <p className="text-base sm:text-lg text-gray-300 leading-relaxed font-normal">
+                  {study.results}
+                </p>
+              </div>
+            </div>
+          </MotionReveal>
 
           {/* Client Quote */}
           {study.clientQuote && (

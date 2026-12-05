@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight, CheckCircle2, AlertCircle, Target, PhoneCall } f
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
+import MotionReveal from "@/components/MotionReveal";
 import { SERVICES_DATA, ServiceItem } from "@/lib/services-data";
 
 interface ServicePageProps {
@@ -101,15 +102,15 @@ export default function SingleServicePage({ params }: ServicePageProps) {
       <section className="py-20 bg-white">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
           {/* Overview Narrative */}
-          <div className="prose prose-lg max-w-none text-gray-700 leading-relaxed">
+          <MotionReveal className="prose prose-lg max-w-none text-gray-700 leading-relaxed">
             <h2 className="text-2xl sm:text-3xl font-black text-[#010101] mb-4">
               Overview
             </h2>
             <p className="text-base sm:text-lg">{service.body}</p>
-          </div>
+          </MotionReveal>
 
           {/* What's Included */}
-          <div>
+          <MotionReveal delay={0.05}>
             <div className="mb-8">
               <span className="text-[11px] font-bold uppercase tracking-wider text-gray-500 bg-gray-100 px-3.5 py-1 rounded-full border border-gray-200">
                 DELIVERABLES
@@ -123,7 +124,7 @@ export default function SingleServicePage({ params }: ServicePageProps) {
               {service.included.map((item, idx) => (
                 <div
                   key={idx}
-                  className="flex items-start gap-3.5 p-5 rounded-2xl bg-gray-50/80 border border-gray-200/80 hover:border-[#fb8e00]/40 transition-colors"
+                  className="flex items-start gap-3.5 p-5 rounded-2xl bg-gray-50/80 border border-gray-200/80 hover:border-[#fb8e00]/40 hover:bg-white hover:shadow-md transition-all"
                 >
                   <CheckCircle2 className="w-5 h-5 text-[#fb8e00] shrink-0 mt-0.5" />
                   <span className="text-sm font-semibold text-gray-800 leading-snug">
@@ -132,28 +133,31 @@ export default function SingleServicePage({ params }: ServicePageProps) {
                 </div>
               ))}
             </div>
-          </div>
+          </MotionReveal>
 
           {/* Problems It Solves */}
-          <div className="p-8 sm:p-10 rounded-3xl bg-zinc-950 text-white relative overflow-hidden">
-            <div className="relative z-10">
-              <div className="flex items-center gap-2 text-[#fb8e00] mb-3">
-                <AlertCircle className="w-5 h-5" />
-                <span className="text-xs font-bold uppercase tracking-wider">
-                  PAIN POINTS RESOLVED
-                </span>
+          <MotionReveal>
+            <div className="p-8 sm:p-10 rounded-3xl bg-[#070709] text-white relative overflow-hidden border border-white/10">
+              <div className="absolute -right-16 -top-16 w-56 h-56 bg-[#fb8e00]/15 rounded-full blur-3xl pointer-events-none" />
+              <div className="relative z-10">
+                <div className="flex items-center gap-2 text-[#fb8e00] mb-3">
+                  <AlertCircle className="w-5 h-5" />
+                  <span className="text-xs font-bold uppercase tracking-wider">
+                    PAIN POINTS RESOLVED
+                  </span>
+                </div>
+                <h3 className="text-xl sm:text-2xl font-bold mb-4">
+                  Common Roadblocks We Eliminate
+                </h3>
+                <p className="text-sm sm:text-base text-gray-300 leading-relaxed max-w-3xl">
+                  {service.problems}
+                </p>
               </div>
-              <h3 className="text-xl sm:text-2xl font-bold mb-4">
-                Common Roadblocks We Eliminate
-              </h3>
-              <p className="text-sm sm:text-base text-gray-300 leading-relaxed max-w-3xl">
-                {service.problems}
-              </p>
             </div>
-          </div>
+          </MotionReveal>
 
           {/* How We Do It */}
-          <div>
+          <MotionReveal>
             <div className="mb-8">
               <span className="text-[11px] font-bold uppercase tracking-wider text-gray-500 bg-gray-100 px-3.5 py-1 rounded-full border border-gray-200">
                 EXECUTION ROADMAP
@@ -167,7 +171,7 @@ export default function SingleServicePage({ params }: ServicePageProps) {
               {service.howWeDoIt.map((step) => (
                 <div
                   key={step.step}
-                  className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6 p-6 rounded-2xl bg-white border border-gray-200/90 shadow-xs hover:border-[#fb8e00]/50 transition-all"
+                  className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6 p-6 rounded-2xl bg-white border border-gray-200/90 shadow-xs hover:border-[#fb8e00]/50 hover:shadow-lg transition-all"
                 >
                   <div className="w-12 h-12 rounded-xl bg-orange-50 text-[#fb8e00] font-black text-lg flex items-center justify-center shrink-0 border border-orange-100">
                     {step.step}
@@ -183,23 +187,25 @@ export default function SingleServicePage({ params }: ServicePageProps) {
                 </div>
               ))}
             </div>
-          </div>
+          </MotionReveal>
 
           {/* What You Get Box */}
-          <div className="p-8 sm:p-10 rounded-3xl bg-gradient-to-r from-orange-50 via-white to-orange-50/40 border border-orange-200/70">
-            <div className="flex items-center gap-2 text-[#fb8e00] mb-3">
-              <Target className="w-5 h-5" />
-              <span className="text-xs font-bold uppercase tracking-wider">
-                MEASURABLE OUTCOME
-              </span>
+          <MotionReveal>
+            <div className="p-8 sm:p-10 rounded-3xl bg-gradient-to-r from-orange-50 via-white to-orange-50/40 border border-orange-200/70">
+              <div className="flex items-center gap-2 text-[#fb8e00] mb-3">
+                <Target className="w-5 h-5" />
+                <span className="text-xs font-bold uppercase tracking-wider">
+                  MEASURABLE OUTCOME
+                </span>
+              </div>
+              <h3 className="text-xl sm:text-2xl font-black text-[#010101] mb-3">
+                What You Get
+              </h3>
+              <p className="text-sm sm:text-base text-gray-700 leading-relaxed font-medium">
+                {service.whatYouGet}
+              </p>
             </div>
-            <h3 className="text-xl sm:text-2xl font-black text-[#010101] mb-3">
-              What You Get
-            </h3>
-            <p className="text-sm sm:text-base text-gray-700 leading-relaxed font-medium">
-              {service.whatYouGet}
-            </p>
-          </div>
+          </MotionReveal>
 
           {/* Next Service Teaser & CTA */}
           <div className="pt-10 border-t border-gray-200 flex flex-col sm:flex-row items-center justify-between gap-6">
