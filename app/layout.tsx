@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import InfiniteLoader from "@/components/InfiniteLoader";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://brandsheadquarter.com"),
@@ -168,13 +169,7 @@ export default function RootLayout({
         />
       </head>
       <body className="antialiased bg-[#000000] text-white overflow-hidden">
-        <div
-          className="fixed inset-0 z-[99999] flex flex-col items-center justify-center bg-[#000000] text-white select-none"
-          role="status"
-          aria-label="Loading"
-        >
-          <div className="w-10 h-10 rounded-full border-2 border-white/15 border-t-white animate-spin" />
-        </div>
+        <InfiniteLoader />
       </body>
     </html>
   );
