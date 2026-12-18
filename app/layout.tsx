@@ -167,8 +167,14 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdLocal) }}
         />
       </head>
-      <body className="antialiased bg-white text-[#010101] selection:bg-[#fb8e00] selection:text-white">
-        {children}
+      <body className="antialiased bg-[#000000] text-white overflow-hidden">
+        <div
+          className="fixed inset-0 z-[99999] flex flex-col items-center justify-center bg-[#000000] text-white select-none"
+          role="status"
+          aria-label="Loading"
+        >
+          <div className="w-10 h-10 rounded-full border-2 border-white/15 border-t-white animate-spin" />
+        </div>
       </body>
     </html>
   );
